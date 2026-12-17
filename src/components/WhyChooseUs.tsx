@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { BRAND_ASSETS } from '../data/siteContent';
+import { Reveal, SectionTag } from './ui/Studio';
 import { 
   ArrowRight, 
   Maximize2, 
@@ -208,6 +209,13 @@ const LIFECYCLE_STEPS: StepDetail[] = [
   }
 ];
 
+
+const TABS: { id: WhyUsTab; label: string; icon: React.ElementType }[] = [
+  { id: 'guarantees', label: 'Core Guarantees', icon: ShieldCheck },
+  { id: 'comparison', label: 'Comparison Matrix', icon: Layers },
+  { id: 'process', label: '6-Step Roadmap', icon: GitBranch },
+];
+
 export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenEnquiry }) => {
   const [activeTab, setActiveTab] = useState<WhyUsTab>('guarantees');
   const [activeStep, setActiveStep] = useState(0);
@@ -217,407 +225,307 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenEnquiry }) => {
   const StepIcon = currentStep.icon;
 
   return (
-    <section
-      id="why-us"
-      aria-labelledby="why-us-heading"
-      className="py-16 sm:py-24 bg-[#090D14] text-white relative overflow-hidden border-b border-neutral-800/80"
-    >
-      {/* Subtle ambient red/crimson glow */}
-      <div 
-        aria-hidden="true" 
-        className="pointer-events-none absolute -top-40 right-10 w-[550px] h-[350px] bg-[#E11D48]/8 blur-[140px] rounded-full"
-      />
+    <section id="why-us" aria-labelledby="why-us-heading" className="px-2 sm:px-3">
+      <div className="relative overflow-hidden rounded-[28px] sm:rounded-[40px] bg-[#0B0D11] text-white border border-white/5 py-20 sm:py-28">
+        <div aria-hidden="true" className="pointer-events-none absolute -top-40 right-0 w-[640px] h-[420px] bg-[#E11D48]/15 blur-[140px] rounded-full" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1.2px)] [background-size:28px_28px] [mask-image:linear-gradient(180deg,#000,transparent_60%)]" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header: Purpose-Driven & Convincing */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-[#E11D48] text-xs font-mono font-bold tracking-wider uppercase mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>05 · Why Choose Our Software Development Company</span>
-            </div>
-            <h2
-              id="why-us-heading"
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-white tracking-tight leading-tight"
-            >
-              Why founders choose our{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E11D48] to-rose-400">
-                software development company.
-              </span>
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <Reveal className="text-center max-w-3xl mx-auto">
+            <SectionTag>Why Choose Our Software Development Company</SectionTag>
+            <h2 id="why-us-heading" className="mt-5 font-heading font-bold tracking-tight text-4xl sm:text-5xl lg:text-[60px] leading-[1.04]">
+              Why founders choose our <span className="text-white/35">software development company.</span>
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-neutral-400 leading-relaxed font-normal">
+            <p className="mt-5 text-[15px] sm:text-base text-white/60 leading-relaxed">
               We combine senior engineering speed with predictable, milestone-based delivery in INR (₹). You get direct access to developers, bi-weekly testable builds, 100% source code ownership, and zero agency bureaucracy.
             </p>
-          </div>
 
-          {/* Interactive Mode Navigation Switcher */}
-          <div className="flex items-center gap-1.5 p-1.5 bg-neutral-900/90 border border-neutral-800 rounded-2xl shrink-0 self-start md:self-auto">
-            <button
-              type="button"
-              onClick={() => setActiveTab('guarantees')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
-                activeTab === 'guarantees'
-                  ? 'bg-[#E11D48] text-white shadow-md shadow-[#E11D48]/20'
-                  : 'text-neutral-400 hover:text-white hover:bg-neutral-800/60'
-              }`}
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Core Guarantees</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('comparison')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
-                activeTab === 'comparison'
-                  ? 'bg-[#E11D48] text-white shadow-md shadow-[#E11D48]/20'
-                  : 'text-neutral-400 hover:text-white hover:bg-neutral-800/60'
-              }`}
-            >
-              <Layers className="w-3.5 h-3.5" />
-              <span>Comparison Matrix</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('process')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
-                activeTab === 'process'
-                  ? 'bg-[#E11D48] text-white shadow-md shadow-[#E11D48]/20'
-                  : 'text-neutral-400 hover:text-white hover:bg-neutral-800/60'
-              }`}
-            >
-              <GitBranch className="w-3.5 h-3.5" />
-              <span>6-Step Roadmap</span>
-            </button>
-          </div>
-        </div>
-
-        {/* TAB 1: 4 CORE STUDIO GUARANTEES */}
-        {activeTab === 'guarantees' && (
-          <div className="space-y-8 animate-in fade-in duration-300">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {STUDIO_GUARANTEES.map((item) => {
-                const Icon = item.icon;
+            <div role="tablist" aria-label="Why choose us views" className="mt-9 inline-flex flex-wrap justify-center gap-1 p-1.5 rounded-full bg-white/[0.06] border border-white/10">
+              {TABS.map((tab) => {
+                const Icon = tab.icon;
+                const isActive = activeTab === tab.id;
                 return (
-                  <div
-                    key={item.id}
-                    className="p-6 sm:p-7 rounded-2xl bg-neutral-900/80 border border-neutral-800 hover:border-[#E11D48]/40 transition-all duration-300 flex flex-col justify-between group shadow-sm hover:shadow-xl"
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`btn-pill text-xs sm:text-[13px] px-4 sm:px-5 py-2.5 ${
+                      isActive ? 'bg-white text-[#0B0F17] shadow-lg' : 'text-white/60 hover:text-white'
+                    }`}
                   >
-                    <div>
-                      {/* Top Bar with Icon & Tag */}
-                      <div className="flex items-center justify-between gap-3 mb-4">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-neutral-800/90 border border-neutral-700/80 flex items-center justify-center text-white group-hover:scale-105 transition-transform">
-                            <Icon className={`w-5 h-5 ${item.accent}`} />
-                          </div>
-                          <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-400">
-                            {item.tag}
-                          </span>
-                        </div>
-                        <span className="text-[10px] font-mono font-semibold px-2.5 py-1 rounded-md bg-neutral-800 text-emerald-400 border border-emerald-500/20">
-                          Verified Standard
-                        </span>
-                      </div>
-
-                      <h3 className="text-xl font-extrabold text-white tracking-tight mb-2 group-hover:text-[#E11D48] transition-colors">
-                        {item.title}
-                      </h3>
-
-                      <p className="text-sm text-neutral-300 leading-relaxed font-normal mb-5">
-                        {item.summary}
-                      </p>
-
-                      {/* Bullet Highlights */}
-                      <div className="space-y-2 pt-4 border-t border-neutral-800">
-                        {item.highlights.map((hl, i) => (
-                          <div key={i} className="flex items-start gap-2.5 text-xs text-neutral-300">
-                            <CheckCircle2 className="w-4 h-4 text-[#E11D48] shrink-0 mt-0.5" />
-                            <span>{hl}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Bottom Deliverable Proof Badge */}
-                    <div className="mt-6 pt-4 border-t border-neutral-800/80 flex items-center justify-between text-xs font-mono text-neutral-400">
-                      <span className="text-[11px] truncate text-neutral-400">
-                        Proof: <strong className="text-white font-medium">{item.deliverableProof}</strong>
-                      </span>
-                    </div>
-                  </div>
+                    <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#E11D48]' : ''}`} aria-hidden="true" />
+                    {tab.label}
+                  </button>
                 );
               })}
             </div>
+          </Reveal>
 
-            {/* Bottom Quick Callout */}
-            <div className="p-6 rounded-2xl bg-gradient-to-r from-neutral-900 via-neutral-900 to-neutral-950 border border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#E11D48]/10 border border-[#E11D48]/20 flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-5 h-5 text-[#E11D48]" />
-                </div>
-                <div>
-                  <div className="text-sm font-bold text-white">
-                    Need a signed bilateral legal NDA &amp; project quote before sharing your pitch?
-                  </div>
-                  <div className="text-xs text-neutral-400">
-                    We execute our bilateral mutual legal NDA within 2 business hours.
-                  </div>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={onOpenEnquiry}
-                className="btn-tactile-primary px-5 py-2.5 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5 cursor-pointer"
-              >
-                <span>Request NDA &amp; Scope Call (₹ INR)</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* TAB 2: DETAILED COMPARISON MATRIX */}
-        {activeTab === 'comparison' && (
-          <div className="space-y-6 animate-in fade-in duration-300">
-            <div className="rounded-2xl bg-neutral-900/90 border border-neutral-800 overflow-hidden shadow-xl">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[640px]">
-                  <thead>
-                    <tr className="border-b border-neutral-800 bg-neutral-950/80 text-xs font-mono uppercase tracking-wider text-neutral-400">
-                      <th className="py-4 px-5 font-bold">Evaluation Criteria</th>
-                      <th className="py-4 px-5 font-bold text-white bg-[#E11D48]/10 border-x border-[#E11D48]/20">
-                        <span className="flex items-center gap-1.5 text-[#E11D48]">
-                          <Sparkles className="w-3.5 h-3.5" />
-                          <span>Taskmare Labs</span>
+          <div className="mt-12 sm:mt-14">
+            {/* TAB 1: Guarantees */}
+            {activeTab === 'guarantees' && (
+              <div className="space-y-5 animate-in fade-in duration-300">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                  {STUDIO_GUARANTEES.map((item, i) => {
+                    const Icon = item.icon;
+                    return (
+                      <div
+                        key={item.id}
+                        className="group relative overflow-hidden rounded-[28px] p-7 sm:p-8 bg-white/[0.035] border border-white/[0.08] hover:border-[#E11D48]/40 transition-colors flex flex-col"
+                      >
+                        <span aria-hidden="true" className="absolute -right-3 -bottom-10 text-[120px] font-black leading-none tracking-[-0.06em] text-white/[0.03] select-none">
+                          0{i + 1}
                         </span>
-                      </th>
-                      <th className="py-4 px-5 font-bold text-neutral-400">Traditional Agency</th>
-                      <th className="py-4 px-5 font-bold text-neutral-400">Freelance Marketplaces</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-neutral-800 text-neutral-300">
-                    {COMPARISON_ROWS.map((row, idx) => (
-                      <tr key={idx} className="hover:bg-neutral-800/30 transition-colors">
-                        <td className="py-4 px-5 font-bold text-white text-xs sm:text-sm">
-                          {row.aspect}
-                        </td>
-                        <td className="py-4 px-5 bg-[#E11D48]/5 border-x border-[#E11D48]/15 font-semibold text-white">
-                          <div className="flex items-start gap-2">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                            <span>{row.taskmare}</span>
-                          </div>
-                        </td>
-                        <td className="py-4 px-5 text-neutral-400">
-                          <div className="flex items-start gap-2">
-                            <XCircle className="w-4 h-4 text-neutral-500 shrink-0 mt-0.5" />
-                            <span>{row.agencies}</span>
-                          </div>
-                        </td>
-                        <td className="py-4 px-5 text-neutral-400">
-                          <div className="flex items-start gap-2">
-                            <XCircle className="w-4 h-4 text-rose-500/70 shrink-0 mt-0.5" />
-                            <span>{row.freelancers}</span>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-2xl bg-neutral-900 border border-neutral-800 text-xs font-mono text-neutral-400">
-              <span>Looking for a transparent software studio that works like an extension of your own company?</span>
-              <button
-                type="button"
-                onClick={onOpenEnquiry}
-                className="btn-tactile-primary px-5 py-2.5 rounded-xl font-bold text-xs shrink-0 flex items-center gap-1.5 cursor-pointer"
-              >
-                <span>Discuss Your Project With an Engineer</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* TAB 3: THE CONNECTED 6-STEP ROADMAP & INFOGRAPHIC */}
-        {activeTab === 'process' && (
-          <div className="space-y-6 animate-in fade-in duration-300">
-            <div className="rounded-2xl bg-neutral-900/90 border border-neutral-800 p-5 sm:p-8 shadow-xl">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                
-                {/* Left: Official Lifecycle Infographic Diagram */}
-                <div className="lg:col-span-5 flex flex-col justify-between">
-                  <div className="flex items-center justify-between mb-3 text-xs font-mono">
-                    <span className="text-neutral-400">Official Lifecycle Diagram</span>
-                    <button
-                      type="button"
-                      onClick={() => setIsZoomed(true)}
-                      className="inline-flex items-center gap-1.5 text-neutral-400 hover:text-white transition-colors cursor-pointer"
-                    >
-                      <Eye className="w-3.5 h-3.5 text-[#E11D48]" />
-                      <span>Inspect HD</span>
-                      <Maximize2 className="w-3 h-3 ml-0.5" />
-                    </button>
-                  </div>
-
-                  <div 
-                    onClick={() => setIsZoomed(true)}
-                    className="relative rounded-xl overflow-hidden bg-black/70 border border-neutral-800 p-4 flex items-center justify-center cursor-pointer group hover:border-[#E11D48]/40 transition-all"
-                  >
-                    <img
-                      src={BRAND_ASSETS.aboutPlan}
-                      alt="Taskmare Labs full product development lifecycle roadmap infographic"
-                      className="w-full h-auto max-h-64 object-contain group-hover:scale-[1.02] transition-transform duration-300"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
-                  </div>
-                  <p className="text-[11px] font-mono text-neutral-500 mt-2 text-center">
-                    Click diagram to view full-resolution roadmap
-                  </p>
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="w-11 h-11 rounded-2xl bg-white/[0.06] border border-white/10 inline-flex items-center justify-center">
+                            <Icon className={`w-5 h-5 ${item.accent}`} aria-hidden="true" />
+                          </span>
+                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-white/45">{item.tag}</span>
+                        </div>
+                        <h3 className="mt-6 text-xl sm:text-2xl font-bold tracking-tight">{item.title}</h3>
+                        <p className="mt-3 text-sm text-white/60 leading-relaxed">{item.summary}</p>
+                        <ul className="mt-6 space-y-2.5">
+                          {item.highlights.map((hl) => (
+                            <li key={hl} className="flex items-start gap-2.5 text-[13px] text-white/75">
+                              <CheckCircle2 className="w-4 h-4 text-[#E11D48] shrink-0 mt-0.5" aria-hidden="true" />
+                              <span>{hl}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <p className="mt-auto pt-6 text-[11px] font-mono text-white/45">
+                          Proof: <span className="text-white/80">{item.deliverableProof}</span>
+                        </p>
+                      </div>
+                    );
+                  })}
                 </div>
 
-                {/* Right: Interactive 6-Step Controller */}
-                <div className="lg:col-span-7 flex flex-col justify-between">
-                  {/* Step Navigation Pills */}
-                  <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-3 gap-2 mb-5">
-                    {LIFECYCLE_STEPS.map((step, idx) => {
-                      const isActive = activeStep === idx;
-                      const Icon = step.icon;
-                      return (
-                        <button
-                          key={step.number}
-                          type="button"
-                          onClick={() => setActiveStep(idx)}
-                          className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                <div className="rounded-[28px] sm:rounded-full p-6 sm:pl-6 sm:pr-2.5 sm:py-2.5 bg-white/[0.05] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <span className="w-10 h-10 rounded-full bg-[#E11D48]/15 inline-flex items-center justify-center shrink-0">
+                      <ShieldCheck className="w-5 h-5 text-[#E11D48]" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-sm font-bold">Need a signed bilateral legal NDA &amp; project quote before sharing your pitch?</p>
+                      <p className="text-xs text-white/50">We execute our bilateral mutual legal NDA within 2 business hours.</p>
+                    </div>
+                  </div>
+                  <button type="button" onClick={onOpenEnquiry} className="btn-pill btn-pill-brand text-xs px-5 py-3 shrink-0 self-start sm:self-auto">
+                    Request NDA &amp; Scope Call (₹ INR)
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 2: Comparison */}
+            {activeTab === 'comparison' && (
+              <div className="space-y-5 animate-in fade-in duration-300">
+                <div className="rounded-[28px] bg-white/[0.035] border border-white/[0.08] overflow-hidden">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[680px]">
+                      <thead>
+                        <tr className="text-[11px] font-mono uppercase tracking-wider text-white/45">
+                          <th className="py-5 px-6 font-bold">Evaluation Criteria</th>
+                          <th className="py-5 px-6 font-bold bg-[#E11D48]/10">
+                            <span className="inline-flex items-center gap-1.5 text-[#FB7185]">
+                              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                              Taskmare Labs
+                            </span>
+                          </th>
+                          <th className="py-5 px-6 font-bold">Traditional Agency</th>
+                          <th className="py-5 px-6 font-bold">Freelance Marketplaces</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/[0.06]">
+                        {COMPARISON_ROWS.map((row) => (
+                          <tr key={row.aspect} className="hover:bg-white/[0.02] transition-colors">
+                            <td className="py-4 px-6 font-bold text-white">{row.aspect}</td>
+                            <td className="py-4 px-6 bg-[#E11D48]/[0.06] font-semibold text-white">
+                              <span className="flex items-start gap-2">
+                                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                                {row.taskmare}
+                              </span>
+                            </td>
+                            <td className="py-4 px-6 text-white/50">
+                              <span className="flex items-start gap-2">
+                                <XCircle className="w-4 h-4 text-white/30 shrink-0 mt-0.5" aria-hidden="true" />
+                                {row.agencies}
+                              </span>
+                            </td>
+                            <td className="py-4 px-6 text-white/50">
+                              <span className="flex items-start gap-2">
+                                <XCircle className="w-4 h-4 text-rose-500/60 shrink-0 mt-0.5" aria-hidden="true" />
+                                {row.freelancers}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div className="rounded-[28px] sm:rounded-full p-6 sm:pl-7 sm:pr-2.5 sm:py-2.5 bg-white/[0.05] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-white/60">
+                  <span>Looking for a transparent software studio that works like an extension of your own company?</span>
+                  <button type="button" onClick={onOpenEnquiry} className="btn-pill btn-pill-brand text-xs px-5 py-3 shrink-0 self-start sm:self-auto">
+                    Discuss Your Project With an Engineer
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 3: Process */}
+            {activeTab === 'process' && (
+              <div className="animate-in fade-in duration-300">
+                {/* Step rail */}
+                <div className="relative grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
+                  <div aria-hidden="true" className="hidden sm:block absolute left-[8%] right-[8%] top-[22px] h-px bg-gradient-to-r from-[#E11D48]/0 via-white/15 to-[#E11D48]/0" />
+                  {LIFECYCLE_STEPS.map((step, idx) => {
+                    const isActive = activeStep === idx;
+                    const Icon = step.icon;
+                    return (
+                      <button
+                        key={step.number}
+                        type="button"
+                        onClick={() => setActiveStep(idx)}
+                        aria-pressed={isActive}
+                        className="relative flex flex-col items-center text-center gap-2.5 py-1 group"
+                      >
+                        <span
+                          className={`w-11 h-11 rounded-full inline-flex items-center justify-center border transition-all ${
                             isActive
-                              ? 'border-[#E11D48] bg-red-500/10 text-white shadow-sm'
-                              : 'border-neutral-800 bg-neutral-950/60 text-neutral-400 hover:text-white hover:border-neutral-700'
+                              ? 'bg-gradient-to-b from-[#FB7185] to-[#BE123C] border-transparent text-white shadow-[0_10px_26px_-6px_rgba(225,29,72,0.9)] scale-110'
+                              : 'bg-[#15181F] border-white/10 text-white/50 group-hover:text-white'
                           }`}
                         >
-                          <div className="flex items-center justify-between text-[10px] font-mono font-bold text-[#E11D48]">
-                            <span>{step.number}</span>
-                            <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#E11D48]' : 'text-neutral-500'}`} />
-                          </div>
-                          <div className="text-xs font-bold text-white mt-1 truncate">
-                            {step.name}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
+                          <Icon className="w-4 h-4" aria-hidden="true" />
+                        </span>
+                        <span className={`text-[10px] font-mono font-bold ${isActive ? 'text-[#FB7185]' : 'text-white/35'}`}>{step.number}</span>
+                        <span className={`text-xs sm:text-[13px] font-bold leading-tight ${isActive ? 'text-white' : 'text-white/55'}`}>{step.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
 
-                  {/* Active Step Clean Details Card */}
-                  <div className="p-5 sm:p-6 rounded-xl bg-neutral-950 border border-neutral-800">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono font-bold text-[#E11D48]">
+                <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+                  {/* Active step */}
+                  <div className="lg:col-span-7 rounded-[28px] p-7 sm:p-9 bg-white/[0.035] border border-white/[0.08] flex flex-col">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-2.5">
+                        <span className="w-10 h-10 rounded-2xl bg-[#E11D48]/15 inline-flex items-center justify-center">
+                          <StepIcon className="w-5 h-5 text-[#E11D48]" aria-hidden="true" />
+                        </span>
+                        <span className="text-xs font-mono font-bold text-[#FB7185]">
                           PHASE {currentStep.number} · {currentStep.name.toUpperCase()}
                         </span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-800 text-neutral-300">
-                          {currentStep.badge}
-                        </span>
-                      </div>
-                      <span className="text-xs font-mono text-emerald-400 flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
-                        <span>{currentStep.timeline}</span>
+                      </span>
+                      <span className="chip-ink !text-[11px] gap-1.5">
+                        <Clock className="w-3 h-3 text-emerald-400" aria-hidden="true" />
+                        {currentStep.timeline}
                       </span>
                     </div>
-
-                    <div className="text-base sm:text-lg font-bold text-white mb-2">
-                      {currentStep.deliverable}
-                    </div>
-
-                    {/* Highlights */}
-                    <div className="flex flex-wrap gap-2 mt-4 pt-3 border-t border-neutral-800/80">
-                      {currentStep.highlights.map(hl => (
-                        <span 
-                          key={hl}
-                          className="inline-flex items-center gap-1.5 text-xs text-neutral-300"
-                        >
-                          <Check className="w-3.5 h-3.5 text-[#E11D48]" />
-                          <span>{hl}</span>
+                    <span className="mt-6 text-[11px] font-mono uppercase tracking-wider text-white/40">{currentStep.badge}</span>
+                    <p className="mt-2 text-2xl sm:text-[28px] font-bold tracking-tight leading-tight">{currentStep.deliverable}</p>
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {currentStep.highlights.map((hl) => (
+                        <span key={hl} className="chip-ink gap-1.5">
+                          <Check className="w-3.5 h-3.5 text-[#E11D48]" aria-hidden="true" />
+                          {hl}
                         </span>
                       ))}
                     </div>
+                    <div className="mt-auto pt-8">
+                      <button type="button" onClick={onOpenEnquiry} className="btn-pill btn-pill-brand text-sm px-6 py-3.5">
+                        Build With This Process
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
 
-                  {/* Action Button */}
-                  <div className="mt-5 flex justify-end">
+                  {/* Infographic */}
+                  <div className="lg:col-span-5 rounded-[28px] p-5 bg-white/[0.035] border border-white/[0.08] flex flex-col">
+                    <div className="flex items-center justify-between text-xs font-mono text-white/45 px-1">
+                      <span>Official Lifecycle Diagram</span>
+                      <button type="button" onClick={() => setIsZoomed(true)} className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+                        <Eye className="w-3.5 h-3.5 text-[#E11D48]" aria-hidden="true" />
+                        Inspect HD
+                        <Maximize2 className="w-3 h-3" aria-hidden="true" />
+                      </button>
+                    </div>
                     <button
                       type="button"
-                      onClick={onOpenEnquiry}
-                      className="btn-tactile-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold shadow-md cursor-pointer"
+                      onClick={() => setIsZoomed(true)}
+                      className="mt-3 flex-1 rounded-2xl bg-black/60 border border-white/5 p-4 flex items-center justify-center group"
+                      aria-label="View full-resolution roadmap"
                     >
-                      <span>Build With This Process</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <img
+                        src={BRAND_ASSETS.aboutPlan}
+                        alt="Taskmare Labs full product development lifecycle roadmap infographic"
+                        className="w-full h-auto max-h-64 object-contain group-hover:scale-[1.02] transition-transform duration-300"
+                        loading="lazy"
+                      />
                     </button>
                   </div>
                 </div>
-
               </div>
-            </div>
+            )}
           </div>
-        )}
 
-        {/* Global Bottom Trust Anchors */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-neutral-800/60 text-xs text-neutral-400 font-mono">
-          <div className="flex items-center gap-2">
-            <Code2 className="w-4 h-4 text-[#E11D48] shrink-0" />
-            <span>100% Scratch-built native architecture</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <GitBranch className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>Direct senior developer communication</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Lock className="w-4 h-4 text-sky-400 shrink-0" />
-            <span>100% Git IP &amp; Bilateral NDA</span>
+          {/* Trust anchors */}
+          <div className="mt-14 pt-8 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-white/50">
+            <span className="flex items-center gap-2.5">
+              <Code2 className="w-4 h-4 text-[#E11D48] shrink-0" aria-hidden="true" />
+              100% Scratch-built native architecture
+            </span>
+            <span className="flex items-center gap-2.5 sm:justify-center">
+              <GitBranch className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+              Direct senior developer communication
+            </span>
+            <span className="flex items-center gap-2.5 sm:justify-end">
+              <Lock className="w-4 h-4 text-sky-400 shrink-0" aria-hidden="true" />
+              100% Git IP &amp; Bilateral NDA
+            </span>
           </div>
         </div>
-
       </div>
 
-      {/* High-Resolution Full-Screen Modal Lightbox for Infographic */}
+      {/* Lightbox */}
       {isZoomed && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md"
           onClick={() => setIsZoomed(false)}
           role="dialog"
           aria-modal="true"
           aria-label="Product Lifecycle Roadmap Diagram"
         >
-          <div 
-            className="relative max-w-2xl w-full max-h-[92vh] bg-neutral-900 rounded-2xl shadow-2xl border border-neutral-800 overflow-hidden flex flex-col"
+          <div
+            className="relative max-w-2xl w-full max-h-[92vh] bg-[#0B0D11] rounded-[28px] shadow-2xl border border-white/10 overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-4 border-b border-neutral-800 flex items-center justify-between bg-neutral-950">
+            <div className="p-5 border-b border-white/10 flex items-center justify-between">
               <div>
-                <h4 className="font-bold text-sm sm:text-base text-white">
-                  Full-Lifecycle Product Journey Roadmap
-                </h4>
-                <p className="text-xs text-neutral-400 font-mono">
-                  Plan · Design · Develop · Audit · Launch · Scale
-                </p>
+                <h4 className="font-bold text-base text-white">Full-Lifecycle Product Journey Roadmap</h4>
+                <p className="text-xs text-white/45 font-mono">Plan · Design · Develop · Audit · Launch · Scale</p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsZoomed(false)}
-                className="p-2 rounded-xl bg-neutral-800 text-neutral-300 hover:text-white hover:bg-[#E11D48] transition-all cursor-pointer"
+                className="w-10 h-10 rounded-full bg-white/10 text-white hover:bg-[#E11D48] transition-colors inline-flex items-center justify-center"
                 aria-label="Close modal"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
-
-            <div className="overflow-y-auto p-4 sm:p-6 bg-neutral-950 flex justify-center">
+            <div className="overflow-y-auto p-5 sm:p-6 flex justify-center">
               <img
                 src={BRAND_ASSETS.aboutPlan}
                 alt="Our steps: plan, design, develop, test, launch and support"
-                className="w-full max-w-lg h-auto object-contain rounded-xl shadow-lg border border-neutral-800"
+                className="w-full max-w-lg h-auto object-contain rounded-2xl"
               />
             </div>
           </div>

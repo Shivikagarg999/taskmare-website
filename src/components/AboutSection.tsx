@@ -1,97 +1,115 @@
 import React from 'react';
-import { BRAND, BRAND_ASSETS } from '../data/siteContent';
-import { MapPin, Code, Cpu, Award } from 'lucide-react';
+import { ArrowUpRight, MessageSquare } from 'lucide-react';
+import { BRAND, BRAND_ASSETS, WHAT_WE_STAND_FOR } from '../data/siteContent';
+import { Reveal, SectionTag } from './ui/Studio';
 
-export const AboutSection: React.FC = () => {
+interface AboutSectionProps {
+  onOpenEnquiry: () => void;
+}
+
+export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenEnquiry }) => {
   return (
-    <section
-      id="about"
-      aria-labelledby="about-heading"
-      className="py-16 sm:py-24 bg-white dark:bg-[#0B0F17] border-t border-neutral-200 dark:border-neutral-800"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Graphic */}
-          <div className="lg:col-span-6">
-            <div className="relative rounded-3xl overflow-hidden border border-neutral-200 dark:border-neutral-800 shadow-xl bg-neutral-50 dark:bg-neutral-900 p-3 sm:p-4 card-sheen">
-              <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-neutral-950">
-                <img
-                  src={BRAND_ASSETS.aboutGraphic}
-                  alt="Taskmare Labs Software Studio workspace and engineering team"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = '/assets/taskmare/about.png';
-                  }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+    <section id="about" aria-labelledby="about-heading" className="relative py-20 sm:py-28">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <SectionTag>About Us</SectionTag>
+          <h2
+            id="about-heading"
+            className="mt-5 font-heading font-bold tracking-tight text-[#101827] dark:text-white text-4xl sm:text-5xl lg:text-[64px] leading-[1.02]"
+          >
+            Built from scratch,
+            <br />
+            <span className="text-fade">one team, end to end.</span>
+          </h2>
+        </Reveal>
+
+        <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+          {/* Location / globe card */}
+          <Reveal className="lg:col-span-7 lg:row-span-2">
+            <div className="relative h-full min-h-[440px] sm:min-h-[520px] overflow-hidden rounded-[32px] bg-[#0B0D11] text-white border border-white/5 shadow-[0_40px_80px_-40px_rgba(16,24,39,0.7)]">
+              <div className="relative z-10 flex flex-col items-center text-center px-6 pt-10 sm:pt-14">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold text-neutral-300">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#E11D48] shadow-[0_0_0_4px_rgba(225,29,72,0.2)]" />
+                  Working with founders &amp; teams across India
+                </span>
+                <p className="mt-4 text-2xl sm:text-[32px] font-bold tracking-tight leading-tight">
+                  Based in <span className="text-[#E11D48]">Chandpur, Uttar Pradesh</span>
+                </p>
+                <button type="button" onClick={onOpenEnquiry} className="btn-pill mt-6 px-5 py-2.5 text-sm bg-white/10 hover:bg-white/15 border border-white/15 text-white">
+                  Start a Project
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </button>
               </div>
-              <div className="absolute bottom-6 left-6 right-6 sm:bottom-7 sm:left-7 sm:right-7 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md p-4 rounded-xl border border-neutral-200/80 dark:border-neutral-700/80 shadow-md">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#E11D48] dark:text-red-400 uppercase tracking-wider mb-1">
-                  <MapPin className="w-3.5 h-3.5" />
-                  <span>Custom Software Development Company in India</span>
+
+              {/* Dotted globe */}
+              <div aria-hidden="true" className="absolute left-1/2 -translate-x-1/2 top-[46%] sm:top-[44%] w-[620px] h-[620px] sm:w-[760px] sm:h-[760px]">
+                <div className="dot-globe absolute inset-0" />
+                <div className="dot-globe-rim absolute inset-[15%]" />
+              </div>
+              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B0D11] to-transparent" />
+            </div>
+          </Reveal>
+
+          {/* Ownership stat card */}
+          <Reveal className="lg:col-span-5" delay={80}>
+            <div className="surface relative h-full overflow-hidden rounded-[32px] p-7 sm:p-8 flex flex-col justify-between min-h-[240px]">
+              <p className="relative z-10 text-[15px] font-semibold text-[#101827] dark:text-white max-w-[17rem] leading-snug">
+                You own the full Git repository, design assets and store certificates — under a bilateral NDA signed before kickoff.
+              </p>
+              <div className="relative z-10 flex items-end justify-between gap-4 mt-8">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Source code &amp; IP</span>
+                  <a
+                    href={BRAND.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 flex items-center gap-2 text-xs font-bold text-neutral-600 dark:text-neutral-300 hover:text-[#E11D48]"
+                  >
+                    <MessageSquare className="w-4 h-4 text-emerald-500" aria-hidden="true" />
+                    Direct line to
+                    <br className="sm:hidden" /> senior developers
+                  </a>
                 </div>
-                <p className="text-xs text-neutral-600 dark:text-neutral-300">
-                  Partnering with startup founders, D2C brands, and growing enterprises across India with milestone-based delivery and bilateral legal NDA protection.
-                </p>
+                <span aria-hidden="true" className="text-[72px] sm:text-[88px] font-black leading-[0.8] tracking-[-0.06em] text-black/[0.08] dark:text-white/[0.08] select-none">
+                  100%
+                </span>
               </div>
             </div>
-          </div>
-
-          {/* Right Copy */}
-          <div className="lg:col-span-6 space-y-6">
-            <div>
-              <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#E11D48] dark:text-red-400 mb-2">
-                <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-500 dark:text-neutral-400">07</span>
-                <span aria-hidden="true" className="text-neutral-300 dark:text-neutral-700">·</span>
-                <span className="uppercase tracking-wider font-bold">Engineering Pedigree</span>
-                <span aria-hidden="true" className="text-neutral-300 dark:text-neutral-700">·</span>
-                <span className="text-neutral-500 dark:text-neutral-400 font-medium">Pan-India Software Company</span>
+          </Reveal>
+          {/* Store launch card */}
+          <Reveal className="lg:col-span-5" delay={160}>
+            <div className="surface h-full rounded-[32px] p-7 sm:p-8 flex flex-col justify-between min-h-[240px]">
+              <div>
+                <span className="text-xs font-mono font-bold text-[#E11D48]">05</span>
+                <h3 className="mt-2 text-xl font-bold tracking-tight text-[#101827] dark:text-white">{WHAT_WE_STAND_FOR[4].title}</h3>
+                <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">{WHAT_WE_STAND_FOR[4].description}</p>
               </div>
-              <h2
-                id="about-heading"
-                className="text-3xl sm:text-4xl font-extrabold font-heading text-[#101827] dark:text-white tracking-tight"
-              >
-                Custom mobile app &amp; software development for ambitious founders
-              </h2>
-            </div>
-
-            <p className="text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              Taskmare Labs was founded as a dedicated custom software development company with a clear conviction: software should be engineered from the ground up, with milestone-based transparency and direct developer communication. We eliminate the layers of junior middlemen and non-technical account reps so you collaborate directly with the senior engineers writing your Swift, Kotlin, and React code.
-            </p>
-
-            <p className="text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              Whether you are launching your first Android or iOS mobile application, adopting Flutter app development, or building custom business software with AI automation, we create robust architectures designed for long-term scale and 100% IP ownership.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-              <div className="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200/70 dark:border-neutral-800">
-                <Code className="w-5 h-5 text-[#E11D48] mb-2" />
-                <h3 className="text-sm font-bold text-neutral-900 dark:text-white">Pure Craft</h3>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-                  Native code, clean git commits, documented APIs.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200/70 dark:border-neutral-800">
-                <Cpu className="w-5 h-5 text-[#E11D48] mb-2" />
-                <h3 className="text-sm font-bold text-neutral-900 dark:text-white">Modern AI</h3>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-                  OpenAI & Gemini APIs integrated seamlessly.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200/70 dark:border-neutral-800">
-                <Award className="w-5 h-5 text-[#E11D48] mb-2" />
-                <h3 className="text-sm font-bold text-neutral-900 dark:text-white">Store Certified</h3>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-                  Expert release management on Google & Apple stores.
-                </p>
+              <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                <img src={BRAND_ASSETS.googlePlayBadge} alt="Google Play" className="h-10 w-auto" loading="lazy" />
+                <img src={BRAND_ASSETS.appStoreBadge} alt="Apple App Store" className="h-10 w-auto" loading="lazy" />
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
+
+        {/* Principles strip */}
+        <Reveal className="mt-12 sm:mt-16">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-10">
+            <p className="shrink-0 text-sm font-semibold text-neutral-500 dark:text-neutral-400 lg:w-40 leading-snug">
+              What we
+              <br className="hidden lg:block" /> stand for
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 flex-1 divide-x divide-black/5 dark:divide-white/10 border-y border-black/5 dark:border-white/10">
+              {WHAT_WE_STAND_FOR.slice(0, 4).map((item) => (
+                <div key={item.number} className="px-4 sm:px-5 py-5">
+                  <span className="text-[11px] font-mono font-bold text-[#E11D48]">{item.number}</span>
+                  <p className="mt-1 text-[15px] font-bold tracking-tight text-[#101827] dark:text-white">{item.title}</p>
+                  <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

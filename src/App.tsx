@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
 import { TechStackSection } from './components/TechStackSection';
 import { WhyChooseUs } from './components/WhyChooseUs';
@@ -148,7 +149,7 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-[#FBFAF8] dark:bg-[#0B0F17] text-[#101827] dark:text-neutral-100 flex flex-col font-sans transition-colors duration-200 selection:bg-[#E11D48] selection:text-white relative">
+      <div className="min-h-screen bg-canvas text-[#101827] dark:text-neutral-100 flex flex-col font-sans transition-colors duration-200 selection:bg-[#E11D48] selection:text-white relative">
         {/* Modern Ambient Page Effects */}
         <AmbientPageEffects />
 
@@ -159,7 +160,7 @@ export default function App() {
         />
 
         {/* Main Landmark for WCAG accessibility */}
-        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+        <main id="main-content" tabIndex={-1} className={`flex-1 focus:outline-none ${currentView === 'home' && !submittedData ? '' : 'pt-20 sm:pt-24'}`}>
           {submittedData ? (
             /* Dedicated Thank You Page View */
             <ThankYouPage
@@ -197,6 +198,9 @@ export default function App() {
             <>
               {/* Conversion Focused Hero Section */}
               <Hero onOpenEnquiry={scrollToEnquiry} />
+
+              {/* About bento */}
+              <AboutSection onOpenEnquiry={() => scrollToEnquiry()} />
 
               {/* Core Services Section with Direct Inquire Triggers */}
               <ServicesSection onSelectService={scrollToEnquiry} />

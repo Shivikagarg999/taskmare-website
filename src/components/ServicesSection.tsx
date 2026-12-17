@@ -1,14 +1,24 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useEffect, useState } from 'react';
 import { SERVICES } from '../data/siteContent';
 import { PlatformChoice } from '../types';
-import { Check, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, Plus, Sparkles } from 'lucide-react';
+import { BrandSwoosh, Reveal, SectionTag } from './ui/Studio';
 
 interface ServicesSectionProps {
   onSelectService: (platform: PlatformChoice) => void;
 }
 
+type Filter = 'all' | 'mobile' | 'ai' | 'backend';
+
+const FILTERS: { id: Filter; label: string }[] = [
+  { id: 'all', label: 'All Services' },
+  { id: 'mobile', label: 'Mobile App Development' },
+  { id: 'ai', label: 'AI Software Development' },
+  { id: 'backend', label: 'Custom Business Software & Backend' },
+];
+
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectService }) => {
-  const [filter, setFilter] = useState<'all' | 'mobile' | 'ai' | 'backend'>('all');
+  const [filter, setFilter] = useState<Filter>('all');
 
   const filteredServices = SERVICES.filter((service) => {
     if (filter === 'all') return true;
@@ -18,246 +28,173 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
     return true;
   });
 
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [expanded, setExpanded] = useState<Set<string>>(new Set());
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(false);
-
-  const updateArrows = useCallback(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    setCanPrev(el.scrollLeft > 4);
-    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-  }, []);
+  const [openId, setOpenId] = useState<string>(filteredServices[0]?.id ?? '');
 
   useEffect(() => {
-    const el = trackRef.current;
-    if (el) el.scrollTo({ left: 0 });
-    setExpanded(new Set());
-    updateArrows();
-    window.addEventListener('resize', updateArrows);
-    return () => window.removeEventListener('resize', updateArrows);
-  }, [filter, updateArrows]);
-
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth, behavior: 'smooth' });
-  };
-
-  const toggleExpanded = (id: string) => {
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  };
+    setOpenId(filteredServices[0]?.id ?? '');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filter]);
 
   return (
-    <section
-      id="services"
-      aria-labelledby="services-heading"
-      className="py-16 sm:py-24 bg-[#FBFAF8] dark:bg-[#0B0F17]"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#E11D48] dark:text-red-400 mb-2">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-500 dark:text-neutral-400">02</span>
-              <span aria-hidden="true" className="text-neutral-300 dark:text-neutral-700">·</span>
-              <span className="uppercase tracking-wider font-bold">Services &amp; Capabilities</span>
-            </div>
-            <h2
-              id="services-heading"
-              className="text-3xl sm:text-4xl font-extrabold font-heading text-[#101827] dark:text-white tracking-tight"
-            >
-              Mobile App &amp; Custom Software Development Services
-            </h2>
-            <p className="mt-3 text-base text-neutral-600 dark:text-neutral-300 max-w-2xl">
-              From early product architecture to store release, we build production-grade Android apps, iOS applications, Flutter builds, and custom business software tailored to your goals. 100% scratch-built code with milestone-based delivery.
-            </p>
-          </div>
-
-          {/* Interactive Filter Controls (Segmented Tabs with Tactile Feedback) */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-neutral-100 dark:bg-neutral-800/90 rounded-xl border border-neutral-200/80 dark:border-neutral-700/80 shrink-0">
-            <button
-              type="button"
-              onClick={() => setFilter('all')}
-              className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all active:scale-[0.97] cursor-pointer ${
-                filter === 'all'
-                  ? 'bg-white dark:bg-neutral-900 text-[#101827] dark:text-white shadow-xs'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
-              }`}
-            >
-              All Services
-            </button>
-            <button
-              type="button"
-              onClick={() => setFilter('mobile')}
-              className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all active:scale-[0.97] cursor-pointer ${
-                filter === 'mobile'
-                  ? 'bg-white dark:bg-neutral-900 text-[#101827] dark:text-white shadow-xs'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
-              }`}
-            >
-              Mobile App Development
-            </button>
-            <button
-              type="button"
-              onClick={() => setFilter('ai')}
-              className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all active:scale-[0.97] cursor-pointer ${
-                filter === 'ai'
-                  ? 'bg-white dark:bg-neutral-900 text-[#101827] dark:text-white shadow-xs'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
-              }`}
-            >
-              AI Software Development
-            </button>
-            <button
-              type="button"
-              onClick={() => setFilter('backend')}
-              className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all active:scale-[0.97] cursor-pointer ${
-                filter === 'backend'
-                  ? 'bg-white dark:bg-neutral-900 text-[#101827] dark:text-white shadow-xs'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
-              }`}
-            >
-              Custom Business Software &amp; Backend
-            </button>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-end gap-2 mb-4">
-          <button
-            type="button"
-            onClick={() => scrollByPage(-1)}
-            disabled={!canPrev}
-            aria-label="Previous services"
-            className="w-10 h-10 inline-flex items-center justify-center rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200 hover:bg-[#E11D48] hover:text-white hover:border-[#E11D48] disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
-          >
-            <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollByPage(1)}
-            disabled={!canNext}
-            aria-label="Next services"
-            className="w-10 h-10 inline-flex items-center justify-center rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200 hover:bg-[#E11D48] hover:text-white hover:border-[#E11D48] disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
-          >
-            <ChevronRight className="w-5 h-5" aria-hidden="true" />
-          </button>
-        </div>
-
-        <div
-          ref={trackRef}
-          onScroll={updateArrows}
-          className="flex items-start gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {filteredServices.map((service) => {
-            const isOpen = expanded.has(service.id);
-            const features = isOpen ? service.features : service.features.slice(0, 3);
-            return (
-            <div
-              key={service.id}
-              className="card-elevated group snap-start shrink-0 basis-[85%] md:basis-[calc((100%_-_1.5rem)/2)] lg:basis-[calc((100%_-_3rem)/3)] flex flex-col justify-between rounded-2xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-neutral-900/90 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 hover:border-[#E11D48]/40"
-            >
-              <div>
-                {/* Visual Thumbnail */}
-                <div className="relative h-48 sm:h-52 overflow-hidden bg-neutral-900">
-                  <img
-                    src={service.image}
-                    alt={`${service.title} studio showcase`}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src = '/assets/taskmare/home-graphics.png';
-                    }}
-                  />
-                  {/* Subtle dark gradient scrim at bottom of image */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent pointer-events-none" />
-                  
-                  {service.badge && (
-                    <div className="absolute top-3 right-3 text-[11px] font-bold text-white bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/15 shadow-xs">
-                      {service.badge}
-                    </div>
-                  )}
-                </div>
-
-                {/* Content */}
-                <div className="p-6">
-                  <h3 className="text-xl font-bold font-heading text-neutral-900 dark:text-white group-hover:text-[#E11D48] transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className={`mt-2 text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal ${isOpen ? '' : 'line-clamp-3'}`}>
-                    {service.description}
+    <section id="services" aria-labelledby="services-heading" className="px-2 sm:px-3">
+      <div className="bg-sheet rounded-[28px] sm:rounded-[40px] border border-white/80 dark:border-white/5 py-20 sm:py-28">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+            {/* Left: intro */}
+            <div className="lg:col-span-5">
+              <div className="lg:sticky lg:top-28">
+                <Reveal>
+                  <SectionTag>Services</SectionTag>
+                  <h2
+                    id="services-heading"
+                    className="mt-5 font-heading font-bold tracking-tight text-[#101827] dark:text-white text-4xl sm:text-5xl leading-[1.04]"
+                  >
+                    Mobile App &amp; Custom Software <span className="text-fade">Development Services</span>
+                  </h2>
+                  <p className="mt-5 text-[15px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                    From early product architecture to store release, we build production-grade Android apps, iOS applications, Flutter builds, and custom business software tailored to your goals. 100% scratch-built code with milestone-based delivery.
                   </p>
 
-                  <ul className="mt-5 space-y-2.5 pt-4 border-t border-neutral-100 dark:border-neutral-800" aria-label={`Key features of ${service.title}`}>
-                    {features.map((feat, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs text-neutral-700 dark:text-neutral-300 font-medium">
-                        <Check className="w-3.5 h-3.5 text-[#E11D48] shrink-0 mt-0.5" aria-hidden="true" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <button
-                    type="button"
-                    onClick={() => toggleExpanded(service.id)}
-                    aria-expanded={isOpen}
-                    className="mt-4 text-xs font-bold text-[#E11D48] hover:underline cursor-pointer"
-                  >
-                    {isOpen ? 'Show less' : 'Read more'}
-                  </button>
-                </div>
-              </div>
-
-              {/* Conversion Action Footer */}
-              <div className="p-6 pt-0 mt-auto">
-                <button
-                  type="button"
-                  onClick={() => onSelectService(service.platform)}
-                  className="w-full flex items-center justify-between px-4 py-2.5 text-xs font-bold rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800/80 text-neutral-800 dark:text-neutral-200 hover:bg-[#E11D48] hover:text-white hover:border-[#E11D48] dark:hover:bg-[#E11D48] dark:hover:text-white dark:hover:border-[#E11D48] transition-all active:scale-[0.98]"
-                >
-                  <span>Inquire for {service.platform === 'Both' ? 'Cross-Platform' : service.platform}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
+                  <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter services">
+                    {FILTERS.map((f) => {
+                      const isActive = filter === f.id;
+                      return (
+                        <button
+                          key={f.id}
+                          type="button"
+                          onClick={() => setFilter(f.id)}
+                          aria-pressed={isActive}
+                          className={`btn-pill text-xs px-4 py-2.5 ${
+                            isActive ? 'btn-pill-ink' : 'btn-pill-light text-neutral-600 dark:text-neutral-300'
+                          }`}
+                        >
+                          {f.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </Reveal>
               </div>
             </div>
-            );
-          })}
-        </div>
 
-        {/* Bottom AI Capabilities Banner */}
-        <div className="mt-16 rounded-3xl bg-linear-to-r from-neutral-900 to-neutral-800 text-white p-8 sm:p-10 relative overflow-hidden border border-neutral-700/80 shadow-2xl">
-          <div className="relative z-10 max-w-3xl">
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#E11D48] mb-3">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-400">AI LABS</span>
-              <span aria-hidden="true" className="text-neutral-600">·</span>
-              <span className="uppercase tracking-wider font-bold">Generative AI Studio</span>
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-bold font-heading">
-              OpenAI, Gemini & Custom LLM Integrations Built Into Your App
-            </h3>
-            <p className="mt-3 text-sm sm:text-base text-neutral-300 leading-relaxed font-normal">
-              We don&apos;t just build generic wrappers. We integrate intelligent assistants, natural-language search, smart recommendations, and workflow automations into production apps with real user impact.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() => onSelectService('AI & Software')}
-                className="btn-tactile-primary text-xs sm:text-sm font-bold px-6 py-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
-              >
-                Discuss AI Integration
-              </button>
-              <span className="text-xs text-neutral-400 font-medium">
-                Models supported: OpenAI GPT-4o, Google Gemini 2.5/Flash, Anthropic & Local Embeddings
-              </span>
+            {/* Right: stacked accordion */}
+            <div className="lg:col-span-7 flex flex-col gap-3.5">
+              {filteredServices.map((service, index) => {
+                const isOpen = openId === service.id;
+                const num = String(SERVICES.indexOf(service) + 1).padStart(2, '0');
+                return (
+                  <Reveal key={service.id} delay={index * 60}>
+                    <div
+                      className={`rounded-[28px] transition-all duration-500 overflow-hidden ${
+                        isOpen ? 'surface-ink' : 'surface hover:-translate-y-0.5'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setOpenId(isOpen ? '' : service.id)}
+                        aria-expanded={isOpen}
+                        aria-controls={`service-panel-${service.id}`}
+                        className="w-full text-left flex items-start justify-between gap-4 px-6 sm:px-8 pt-6 sm:pt-7 pb-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E11D48] rounded-[28px]"
+                      >
+                        <h3
+                          className={`font-heading font-bold tracking-tight leading-[1.1] transition-all ${
+                            isOpen ? 'text-white text-2xl sm:text-[32px]' : 'text-[#101827] dark:text-white text-lg sm:text-[22px]'
+                          }`}
+                        >
+                          {service.title}
+                        </h3>
+                        <span className="flex items-center gap-3 shrink-0 pt-1">
+                          <span className={`text-sm font-mono ${isOpen ? 'text-white/70' : 'text-neutral-400'}`}>({num})</span>
+                          {!isOpen && (
+                            <span className="w-8 h-8 rounded-full bg-black/5 dark:bg-white/10 inline-flex items-center justify-center text-neutral-600 dark:text-neutral-300">
+                              <Plus className="w-4 h-4" aria-hidden="true" />
+                            </span>
+                          )}
+                        </span>
+                      </button>
+
+                      {isOpen && (
+                        <div id={`service-panel-${service.id}`} className="px-6 sm:px-8 pb-7 sm:pb-8 animate-in fade-in duration-500">
+                          <div className="grid grid-cols-1 sm:grid-cols-[1fr_180px] gap-6 items-start">
+                            <p className="text-sm text-white/70 leading-relaxed">{service.description}</p>
+                            <div className="hidden sm:block relative rounded-2xl overflow-hidden aspect-[4/3] border border-white/10">
+                              <img
+                                src={service.image}
+                                alt=""
+                                className="w-full h-full object-cover"
+                                loading="lazy"
+                                onError={(e) => {
+                                  e.currentTarget.onerror = null;
+                                  e.currentTarget.src = '/assets/taskmare/home-graphics.png';
+                                }}
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                            </div>
+                          </div>
+
+                          <ul className="mt-6 flex flex-wrap gap-2" aria-label={`Key features of ${service.title}`}>
+                            {service.features.map((feat) => (
+                              <li key={feat} className="chip-ink">
+                                {feat}
+                              </li>
+                            ))}
+                          </ul>
+
+                          <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+                            {service.badge && (
+                              <span className="text-[11px] font-mono uppercase tracking-wider text-white/50">{service.badge}</span>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => onSelectService(service.platform)}
+                              className="btn-pill btn-pill-brand text-xs sm:text-sm pl-5 pr-1.5 py-1.5"
+                            >
+                              Inquire for {service.platform === 'Both' ? 'Cross-Platform' : service.platform}
+                              <span className="w-8 h-8 rounded-full bg-white/20 inline-flex items-center justify-center">
+                                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                              </span>
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
+
+          {/* AI banner */}
+          <Reveal className="mt-16 sm:mt-24">
+            <div className="relative overflow-hidden rounded-[32px] bg-[#0B0D11] text-white p-8 sm:p-12 border border-white/5">
+              <BrandSwoosh className="absolute -right-[55%] sm:-right-40 lg:-right-10 -top-[45%] h-[190%] w-auto opacity-75" />
+              <div className="relative z-10 max-w-2xl">
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FB7185]">
+                  <Sparkles className="w-4 h-4" aria-hidden="true" />
+                  AI Labs · Generative AI Studio
+                </span>
+                <h3 className="mt-4 text-3xl sm:text-[40px] font-bold tracking-tight leading-[1.08]">
+                  OpenAI, Gemini &amp; Custom LLM Integrations <span className="text-white/40">Built Into Your App</span>
+                </h3>
+                <p className="mt-4 text-sm sm:text-base text-white/65 leading-relaxed">
+                  We don&apos;t just build generic wrappers. We integrate intelligent assistants, natural-language search, smart recommendations, and workflow automations into production apps with real user impact.
+                </p>
+                <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => onSelectService('AI & Software')}
+                    className="btn-pill btn-pill-brand text-sm px-6 py-3.5 self-start"
+                  >
+                    Discuss AI Integration
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  <span className="text-xs text-white/45 font-medium max-w-xs">
+                    Models supported: OpenAI GPT-4o, Google Gemini 2.5/Flash, Anthropic &amp; Local Embeddings
+                  </span>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

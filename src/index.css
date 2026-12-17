@@ -342,3 +342,225 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   animation-play-state: paused;
 }
 
+
+/* ==========================================================================
+   2026 Redesign — "Studio" design language
+   Soft canvas, inset rounded sheets, pill controls, glossy brand swoosh
+   ========================================================================== */
+
+:root {
+  --canvas: #EFEEEB;
+  --sheet: #F8F7F5;
+  --card: #FFFFFF;
+}
+.dark {
+  --canvas: #06080C;
+  --sheet: #0C1017;
+  --card: #121722;
+}
+
+.bg-canvas { background-color: var(--canvas); }
+.bg-sheet { background-color: var(--sheet); }
+.bg-card { background-color: var(--card); }
+
+/* Soft raised surface used by most light cards */
+.surface {
+  background: var(--card);
+  border: 1px solid rgba(16, 24, 39, 0.06);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 1px 2px rgba(16, 24, 39, 0.04),
+    0 12px 32px -16px rgba(16, 24, 39, 0.14);
+}
+.dark .surface {
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 18px 40px -20px rgba(0, 0, 0, 0.8);
+}
+
+/* Obsidian surface used for featured / active cards */
+.surface-ink {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(225, 29, 72, 0.16), transparent 55%),
+    linear-gradient(180deg, #1A1D24 0%, #0E1015 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 30px 60px -28px rgba(16, 24, 39, 0.55);
+  color: #fff;
+}
+
+/* Pill buttons */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+.btn-pill:active { transform: scale(0.97); }
+
+.btn-pill-ink {
+  background: linear-gradient(180deg, #2A2D34 0%, #111318 100%);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 8px 18px -8px rgba(16, 24, 39, 0.6);
+}
+.btn-pill-ink:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset, 0 12px 24px -8px rgba(16, 24, 39, 0.6); }
+.dark .btn-pill-ink {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E9E7E3 100%);
+  color: #0B0F17;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 8px 18px -8px rgba(0, 0, 0, 0.8);
+}
+
+.btn-pill-light {
+  background: #fff;
+  color: #101827;
+  border: 1px solid rgba(16, 24, 39, 0.08);
+  box-shadow: 0 1px 0 #fff inset, 0 6px 16px -10px rgba(16, 24, 39, 0.35);
+}
+.btn-pill-light:hover { transform: translateY(-1px); }
+.dark .btn-pill-light {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+.btn-pill-brand {
+  background: linear-gradient(180deg, #F43F5E 0%, #E11D48 55%, #BE123C 100%);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 10px 22px -10px rgba(225, 29, 72, 0.75);
+}
+.btn-pill-brand:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 14px 28px -10px rgba(225, 29, 72, 0.8); }
+
+/* Small red-dot section tag */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #E11D48;
+  background: #fff;
+  border: 1px solid rgba(225, 29, 72, 0.16);
+  box-shadow: 0 4px 12px -8px rgba(225, 29, 72, 0.6);
+}
+.section-tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #E11D48;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.15);
+}
+.dark .section-tag {
+  background: rgba(225, 29, 72, 0.08);
+  border-color: rgba(225, 29, 72, 0.25);
+  color: #FB7185;
+}
+
+/* Muted second line of big display headings */
+.text-fade {
+  color: #A3A3A3;
+}
+.dark .text-fade {
+  color: #525866;
+}
+
+/* Hero canvas: pearl gradient sheet */
+.hero-sheet {
+  background:
+    radial-gradient(60% 70% at 30% 40%, #FFFFFF 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(80% 80% at 100% 0%, #E7E5E1 0%, rgba(231, 229, 225, 0) 60%),
+    linear-gradient(160deg, #F7F6F4 0%, #E6E4E0 100%);
+}
+.dark .hero-sheet {
+  background:
+    radial-gradient(60% 70% at 30% 40%, #1A1F2B 0%, rgba(26, 31, 43, 0) 70%),
+    linear-gradient(160deg, #0F131B 0%, #07090D 100%);
+}
+
+/* Glossy brand swoosh (SVG wrapper) */
+.hero-swoosh {
+  filter: saturate(1.08);
+  animation: swoosh-breathe 14s ease-in-out infinite;
+  transform-origin: 80% 50%;
+}
+@keyframes swoosh-breathe {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(-2.5deg) scale(1.02); }
+}
+
+/* Dotted globe */
+.dot-globe {
+  border-radius: 9999px;
+  background-color: #0A0C10;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1.6px);
+  background-size: 9px 9px;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, #000 52%, rgba(0, 0, 0, 0.25) 70%, transparent 71%);
+          mask-image: radial-gradient(circle at 50% 50%, #000 0%, #000 52%, rgba(0, 0, 0, 0.25) 70%, transparent 71%);
+  animation: globe-spin 60s linear infinite;
+}
+.dot-globe-rim {
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 30px 60px -10px rgba(255, 255, 255, 0.22),
+    inset 0 -40px 80px rgba(0, 0, 0, 0.9),
+    0 -20px 80px -20px rgba(255, 255, 255, 0.18);
+}
+@keyframes globe-spin {
+  from { background-position: 0 0; }
+  to { background-position: 900px 0; }
+}
+
+/* Giant footer wordmark */
+.wordmark {
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.06em !important;
+  background: linear-gradient(180deg, rgba(16, 24, 39, 0.14) 0%, rgba(16, 24, 39, 0) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+.dark .wordmark {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Chip used inside dark cards */
+.chip-ink {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-swoosh, .dot-globe { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

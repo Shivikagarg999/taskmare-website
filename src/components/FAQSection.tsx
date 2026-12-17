@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   X
 } from 'lucide-react';
+import { Reveal, SectionTag } from './ui/Studio';
 
 interface FAQSectionProps {
   onOpenEnquiry: () => void;
@@ -78,85 +79,59 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenEnquiry }) => {
   }, []);
 
   return (
-    <section
-      id="faq"
-      aria-labelledby="faq-heading"
-      className="py-20 sm:py-24 bg-neutral-50/70 dark:bg-[#0d121c] border-t border-neutral-200/80 dark:border-neutral-800/80 transition-colors"
-    >
+    <section id="faq" aria-labelledby="faq-heading" className="py-20 sm:py-28">
       {/* Injected FAQPage Structured Data for Google SEO */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="flex items-center justify-center gap-2 text-xs font-semibold tracking-wider text-[#E11D48] dark:text-red-400 mb-2">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-500 dark:text-neutral-400">06</span>
-            <span aria-hidden="true" className="text-neutral-300 dark:text-neutral-700">·</span>
-            <span className="uppercase tracking-wider font-bold">Frequently Asked Questions</span>
-            <span aria-hidden="true" className="text-neutral-300 dark:text-neutral-700">·</span>
-            <span className="text-neutral-500 dark:text-neutral-400 font-medium">App &amp; Software Development</span>
-          </div>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="text-center max-w-3xl mx-auto">
+          <SectionTag>Frequently Asked Questions</SectionTag>
           <h2
             id="faq-heading"
-            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-neutral-900 dark:text-white font-heading"
+            className="mt-5 font-heading font-bold tracking-tight text-[#101827] dark:text-white text-3xl sm:text-5xl leading-[1.06]"
           >
-            Clear answers about mobile app &amp; custom software development
+            Clear answers about mobile app <span className="text-fade">&amp; custom software development</span>
           </h2>
-          <p className="mt-3 text-base text-neutral-600 dark:text-neutral-300 font-normal">
+          <p className="mt-5 text-[15px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
             Whether you are evaluating native Android, Flutter app development, or custom business software, here are clear answers about our pricing in INR (₹), timelines, Google Play approvals, and 100% source code ownership.
           </p>
-        </div>
+        </Reveal>
 
-        {/* Filter Bar & Search */}
-        <div className="mb-8 space-y-4">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-            {/* Search Input */}
-            <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-neutral-500 pointer-events-none" />
+        {/* Search + categories */}
+        <Reveal className="mt-10 space-y-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 absolute left-5 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" aria-hidden="true" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search questions (e.g., pricing, Flutter, NDA, App Store)..."
-                className="w-full pl-10 pr-9 py-2.5 rounded-xl text-sm bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 focus:outline-none focus:ring-2 focus:ring-[#E11D48]/30 focus:border-[#E11D48] text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 transition-all"
+                className="surface w-full pl-12 pr-11 py-3.5 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#E11D48]/30 text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
                 aria-label="Search frequently asked questions"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
                   aria-label="Clear search"
                 >
                   <X className="w-4 h-4" />
                 </button>
               )}
             </div>
-
-            {/* Quick Actions (Expand/Collapse) */}
-            <div className="flex items-center gap-2 self-end sm:self-center text-xs">
-              <button
-                type="button"
-                onClick={expandAll}
-                className="px-3 py-1.5 rounded-lg bg-neutral-200/70 hover:bg-neutral-300/80 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300 font-medium transition-colors"
-              >
+            <div className="flex items-center gap-2 self-end sm:self-auto">
+              <button type="button" onClick={expandAll} className="btn-pill btn-pill-light text-xs px-4 py-2.5">
                 Expand All
               </button>
-              <button
-                type="button"
-                onClick={collapseAll}
-                className="px-3 py-1.5 rounded-lg bg-neutral-200/70 hover:bg-neutral-300/80 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300 font-medium transition-colors"
-              >
+              <button type="button" onClick={collapseAll} className="btn-pill btn-pill-light text-xs px-4 py-2.5">
                 Collapse All
               </button>
             </div>
           </div>
 
-          {/* Interactive Category Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {categories.map((cat) => {
               const isActive = activeCategory === cat;
               return (
@@ -164,96 +139,71 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenEnquiry }) => {
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
-                    isActive
-                      ? 'bg-[#E11D48] text-white shadow-xs font-semibold'
-                      : 'bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
-                  }`}
                   aria-pressed={isActive}
+                  className={`btn-pill text-xs px-4 py-2 whitespace-nowrap ${
+                    isActive ? 'btn-pill-ink' : 'text-neutral-600 dark:text-neutral-400 hover:text-[#101827] dark:hover:text-white'
+                  }`}
                 >
                   {cat}
                 </button>
               );
             })}
           </div>
-        </div>
+        </Reveal>
 
-        {/* Accordion List */}
-        <div className="space-y-3.5" role="list">
+        {/* Accordion */}
+        <div className="mt-6 space-y-3" role="list">
           {filteredFaqs.length > 0 ? (
-            filteredFaqs.map((faq, index) => {
+            filteredFaqs.map((faq) => {
               const isOpen = openIds.includes(faq.id);
               return (
                 <div
                   key={faq.id}
-                  className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
-                    isOpen
-                      ? 'bg-white dark:bg-neutral-900 border-[#E11D48]/40 dark:border-[#E11D48]/40 shadow-sm'
-                      : 'bg-white/80 dark:bg-neutral-900/80 border-neutral-200/90 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700'
-                  }`}
+                  role="listitem"
+                  className={`surface overflow-hidden transition-all duration-300 rounded-[28px] ${isOpen ? '' : 'sm:rounded-[999px]'}`}
                 >
                   <button
                     type="button"
                     onClick={() => toggleItem(faq.id)}
-                    className="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48] transition-colors"
+                    className="w-full text-left px-6 sm:px-8 py-5 flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E11D48] rounded-[inherit]"
                     aria-expanded={isOpen}
                     aria-controls={`faq-answer-${faq.id}`}
                     id={`faq-question-${faq.id}`}
                   >
-                    <div className="flex-1 pr-2">
-                      <div className="flex items-center gap-2 mb-1.5">
-                        <span className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400">
-                          {faq.category}
-                        </span>
-                        {faq.highlight && (
-                          <>
-                            <span className="text-neutral-300 dark:text-neutral-700" aria-hidden="true">·</span>
-                            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                              <CheckCircle2 className="w-3 h-3" />
-                              {faq.highlight}
-                            </span>
-                          </>
-                        )}
-                      </div>
-                      <h3 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white leading-snug">
-                        {faq.question}
-                      </h3>
-                    </div>
-
-                    <div
-                      className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-200 mt-0.5 ${
-                        isOpen
-                          ? 'rotate-180 bg-[#E11D48] text-white'
-                          : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300'
+                    <h3 className="text-[15px] sm:text-base font-bold text-[#101827] dark:text-white leading-snug">{faq.question}</h3>
+                    <span
+                      className={`shrink-0 w-9 h-9 rounded-full inline-flex items-center justify-center transition-all duration-300 ${
+                        isOpen ? 'rotate-180 bg-[#E11D48] text-white' : 'bg-black/5 dark:bg-white/10 text-neutral-600 dark:text-neutral-300'
                       }`}
                       aria-hidden="true"
                     >
                       <ChevronDown className="w-4 h-4" />
-                    </div>
+                    </span>
                   </button>
 
-                  {/* Accordion Content with smooth height and opacity */}
                   {isOpen && (
-                    <div
-                      id={`faq-answer-${faq.id}`}
-                      role="region"
-                      aria-labelledby={`faq-question-${faq.id}`}
-                      className="px-5 pb-6 sm:px-6 sm:pb-6 text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed border-t border-neutral-100 dark:border-neutral-800/80 pt-4"
-                    >
-                      <p>{faq.answer}</p>
+                    <div id={`faq-answer-${faq.id}`} role="region" aria-labelledby={`faq-question-${faq.id}`} className="px-6 sm:px-8 pb-7 -mt-1">
+                      <p className="text-sm sm:text-[15px] text-neutral-600 dark:text-neutral-400 leading-relaxed">{faq.answer}</p>
+                      <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                        <span className="px-3 py-1 rounded-full bg-black/5 dark:bg-white/10 text-neutral-500 dark:text-neutral-400">{faq.category}</span>
+                        {faq.highlight && (
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                            <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
+                            {faq.highlight}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   )}
                 </div>
               );
             })
           ) : (
-            <div className="text-center py-12 px-4 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
-              <HelpCircle className="w-10 h-10 mx-auto text-neutral-400 dark:text-neutral-600 mb-3" />
-              <h3 className="text-base font-bold text-neutral-900 dark:text-white mb-1">
-                No matching answers found
-              </h3>
+            <div className="surface text-center py-12 px-6 rounded-[28px]">
+              <HelpCircle className="w-10 h-10 mx-auto text-neutral-400 mb-3" aria-hidden="true" />
+              <h3 className="text-base font-bold text-[#101827] dark:text-white mb-1">No matching answers found</h3>
               <p className="text-sm text-neutral-500 dark:text-neutral-400 max-w-sm mx-auto mb-4">
-                We haven't listed this specific question yet, but our engineering team can answer it directly.
+                We haven&apos;t listed this specific question yet, but our engineering team can answer it directly.
               </p>
               <button
                 type="button"
@@ -261,7 +211,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenEnquiry }) => {
                   setSearchQuery('');
                   setActiveCategory('All');
                 }}
-                className="text-xs font-semibold text-[#E11D48] dark:text-red-400 hover:underline"
+                className="text-xs font-bold text-[#E11D48] hover:underline"
               >
                 Clear filters and view all questions
               </button>
@@ -269,32 +219,31 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenEnquiry }) => {
           )}
         </div>
 
-        {/* Bottom Direct Support Banner */}
-        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-neutral-900 to-neutral-800 dark:from-[#111827] dark:to-[#0b101b] border border-neutral-700/80 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="max-w-xl">
-            <div className="flex items-center gap-2 text-xs font-semibold text-red-400 uppercase tracking-wider mb-2">
-              <Sparkles className="w-4 h-4 text-[#E11D48]" />
-              <span>Have a Custom Technical Requirement?</span>
+        {/* Direct support */}
+        <Reveal className="mt-10">
+          <div className="surface-ink relative overflow-hidden rounded-[32px] p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="max-w-xl">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FB7185]">
+                <Sparkles className="w-4 h-4" aria-hidden="true" />
+                Have a Custom Technical Requirement?
+              </span>
+              <h3 className="mt-3 text-xl sm:text-2xl font-bold tracking-tight">Discuss architecture, APIs, or timelines directly with our lead engineer</h3>
+              <p className="mt-2 text-sm text-white/60">
+                No sales pitches. Send over your preliminary notes, API specs, or wireframes for a straightforward feasibility evaluation.
+              </p>
             </div>
-            <h3 className="text-lg sm:text-xl font-bold mb-1.5">
-              Discuss architecture, APIs, or timelines directly with our lead engineer
-            </h3>
-            <p className="text-sm text-neutral-300">
-              No sales pitches. Send over your preliminary notes, API specs, or wireframes for a straightforward feasibility evaluation.
-            </p>
+            <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
+              <button type="button" onClick={onOpenEnquiry} className="btn-pill btn-pill-brand text-sm px-6 py-3.5">
+                Submit Project Scope
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <a href={BRAND.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-pill text-sm px-6 py-3.5 bg-white/10 hover:bg-white/15 border border-white/15 text-white">
+                <MessageSquare className="w-4 h-4" aria-hidden="true" />
+                WhatsApp
+              </a>
+            </div>
           </div>
-
-          <div className="flex items-center gap-3 w-full md:w-auto shrink-0">
-            <button
-              type="button"
-              onClick={onOpenEnquiry}
-              className="btn-tactile-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
-            >
-              <span>Submit Project Scope</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

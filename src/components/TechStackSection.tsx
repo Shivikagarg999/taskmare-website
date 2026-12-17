@@ -1,127 +1,118 @@
 import React from 'react';
 import { TECH_STACK } from '../data/siteContent';
-import { Smartphone, Globe, Server, Database, Sparkles, Cloud, CreditCard, Truck } from 'lucide-react';
+import { Smartphone, Globe, Server, Sparkles, CreditCard, Truck, ArrowUpRight } from 'lucide-react';
+import { Reveal, SectionTag } from './ui/Studio';
 
 interface TechStackSectionProps {
   onOpenEnquiry?: () => void;
 }
 
+const ICONS: Record<string, React.ElementType> = {
+  'Mobile & Android': Smartphone,
+  'Web & SaaS': Globe,
+  'Backend & APIs': Server,
+  'Indian Fintech & Rails': CreditCard,
+  'AI & Bharat Intelligence': Sparkles,
+  'Data & Logistics': Truck,
+};
+
+const FEATURED = 'AI & Bharat Intelligence';
+
 export const TechStackSection: React.FC<TechStackSectionProps> = ({ onOpenEnquiry }) => {
-  const getCategoryIcon = (category: string) => {
-    switch (category) {
-      case 'Mobile & Android':
-      case 'Mobile':
-        return Smartphone;
-      case 'Web & SaaS':
-      case 'Web':
-        return Globe;
-      case 'Backend & APIs':
-      case 'Backend':
-        return Server;
-      case 'Indian Fintech & Rails':
-        return CreditCard;
-      case 'AI & Bharat Intelligence':
-      case 'AI & GenAI':
-        return Sparkles;
-      case 'Data & Logistics':
-      case 'Data':
-        return Truck;
-      default:
-        return Server;
-    }
-  };
-
   return (
-    <section
-      id="tech-stack"
-      aria-labelledby="tech-stack-heading"
-      className="py-16 sm:py-24 bg-white dark:bg-[#0B0F17] border-t border-neutral-200 dark:border-neutral-800"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header Block */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#E11D48] dark:text-red-400 mb-2">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-500 dark:text-neutral-400">03</span>
-            <span aria-hidden="true" className="text-neutral-300 dark:text-neutral-700">·</span>
-            <span className="uppercase tracking-wider font-bold">Tech Stack &amp; Web Development Best Practices</span>
-          </div>
-
+    <section id="tech-stack" aria-labelledby="tech-stack-heading" className="py-20 sm:py-28">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="text-center max-w-3xl mx-auto">
+          <SectionTag>Tech Stack &amp; Web Development Best Practices</SectionTag>
           <h2
             id="tech-stack-heading"
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#101827] dark:text-white tracking-tight"
+            className="mt-5 font-heading font-bold tracking-tight text-[#101827] dark:text-white text-4xl sm:text-5xl lg:text-[60px] leading-[1.04]"
           >
-            Battle-tested frameworks.{' '}
-            <span className="text-[#E11D48] inline-block">Built for scale.</span>
+            Battle-tested frameworks.
+            <br />
+            <span className="text-fade">Built for scale.</span>
           </h2>
-
-          <p className="mt-4 text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal">
+          <p className="mt-5 text-[15px] sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed">
             From native Android and Flutter app development to Next.js, Python microservices, and Google Gemini AI—we select the right architecture for your product, not recycled templates.
           </p>
-        </div>
+        </Reveal>
 
-        {/* 6 Tech Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {TECH_STACK.map((tech) => {
-            const Icon = getCategoryIcon(tech.category);
+        <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {TECH_STACK.map((tech, i) => {
+            const Icon = ICONS[tech.category] ?? Server;
+            const featured = tech.category === FEATURED;
             return (
-              <div
-                key={tech.category}
-                className="group rounded-2xl border border-neutral-200/90 dark:border-neutral-800 bg-[#FBFAF8] dark:bg-neutral-900/60 p-6 shadow-xs hover:shadow-lg hover:border-[#E11D48]/40 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700/80 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-[#E11D48]/40 transition-all">
-                      <Icon className="w-5 h-5 text-[#E11D48]" />
-                    </div>
-                    <h3 className="text-lg font-bold font-heading text-neutral-900 dark:text-white group-hover:text-[#E11D48] transition-colors">
-                      {tech.category}
-                    </h3>
+              <Reveal key={tech.category} delay={(i % 3) * 70}>
+                <div
+                  className={`group h-full rounded-[28px] p-6 sm:p-7 flex flex-col transition-transform duration-300 hover:-translate-y-1 ${
+                    featured ? 'surface-ink' : 'surface'
+                  }`}
+                >
+                  <div className="flex items-start justify-between">
+                    <span
+                      className={`w-12 h-12 rounded-2xl inline-flex items-center justify-center ${
+                        featured
+                          ? 'bg-gradient-to-b from-[#FB7185] to-[#BE123C] text-white shadow-[0_10px_24px_-8px_rgba(225,29,72,0.8)]'
+                          : 'bg-[#E11D48]/8 text-[#E11D48] dark:bg-[#E11D48]/15'
+                      }`}
+                    >
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                    <span className={`text-sm font-mono ${featured ? 'text-white/50' : 'text-neutral-400'}`}>
+                      ({String(i + 1).padStart(2, '0')})
+                    </span>
                   </div>
 
-                  <div className="flex flex-wrap gap-2 pt-1">
+                  <h3 className={`mt-6 text-xl font-bold tracking-tight ${featured ? 'text-white' : 'text-[#101827] dark:text-white'}`}>
+                    {tech.category}
+                  </h3>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
                     {tech.items.map((item) => (
                       <span
                         key={item}
-                        className="inline-flex items-center text-xs font-medium px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-800 border border-neutral-200/80 dark:border-neutral-700/80 text-neutral-700 dark:text-neutral-300 shadow-2xs group-hover:border-neutral-300 dark:group-hover:border-neutral-600 transition-colors"
+                        className={
+                          featured
+                            ? 'chip-ink !text-[11.5px]'
+                            : 'inline-flex items-center px-3 py-1.5 rounded-full text-[11.5px] font-semibold text-neutral-600 dark:text-neutral-300 bg-black/[0.035] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06]'
+                        }
                       >
                         {item}
                       </span>
                     ))}
                   </div>
-                </div>
 
-                <div className="mt-6 pt-4 border-t border-neutral-200/70 dark:border-neutral-800/80 flex items-center justify-between text-[11px] font-mono text-neutral-500">
-                  <span>Stack Tier</span>
-                  <span className="text-[#E11D48] font-bold">Production Ready</span>
+                  <div className={`mt-auto pt-6 flex items-center justify-between text-[11px] font-mono ${featured ? 'text-white/50' : 'text-neutral-400'}`}>
+                    <span>Stack Tier</span>
+                    <span className="inline-flex items-center gap-1.5 font-bold text-[#E11D48]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#E11D48]" />
+                      Production Ready
+                    </span>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             );
           })}
         </div>
 
-        {/* Bottom Banner from Page 1 */}
-        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-neutral-900 text-white border border-neutral-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
-          <div>
-            <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#E11D48] block mb-1">
-              FROM IDEA TO LAUNCH, AND BEYOND
-            </span>
-            <p className="text-sm sm:text-base text-neutral-200 max-w-2xl font-normal leading-relaxed">
-              Planning, development, integrations, deployment and post-launch support handled as one connected product journey.
-            </p>
+        <Reveal className="mt-10">
+          <div className="surface rounded-[28px] sm:rounded-full p-6 sm:pl-9 sm:pr-3 sm:py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div>
+              <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#E11D48]">From idea to launch, and beyond</span>
+              <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+                Planning, development, integrations, deployment and post-launch support handled as one connected product journey.
+              </p>
+            </div>
+            {onOpenEnquiry && (
+              <button type="button" onClick={onOpenEnquiry} className="btn-pill btn-pill-ink text-sm pl-6 pr-2 py-2 shrink-0 self-start sm:self-auto">
+                Discuss Your Stack
+                <span className="w-9 h-9 rounded-full bg-[#E11D48] text-white inline-flex items-center justify-center">
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </span>
+              </button>
+            )}
           </div>
-
-          {onOpenEnquiry && (
-            <button
-              type="button"
-              onClick={onOpenEnquiry}
-              className="btn-tactile-primary text-xs sm:text-sm px-6 py-3 rounded-xl font-bold shrink-0"
-            >
-              Discuss Your Stack
-            </button>
-          )}
-        </div>
-
+        </Reveal>
       </div>
     </section>
   );
