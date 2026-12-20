@@ -70,20 +70,19 @@ const ServiceCard: React.FC<{
           </div>
         </div>
 
-        <div className="relative hidden lg:block m-3 ml-0 rounded-[24px] overflow-hidden">
+        <div className="relative hidden lg:block m-3 ml-0 rounded-[24px] overflow-hidden bg-[#F4F2EF]">
           <img
             src={service.image}
             alt=""
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             onError={(e) => {
               e.currentTarget.onerror = null;
               e.currentTarget.src = '/assets/taskmare/home-graphics.png';
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-          <span className="absolute left-5 bottom-5 rounded-full bg-white/90 text-[#101827] px-3.5 py-1.5 text-xs font-bold">
+          <span className="absolute left-5 bottom-5 rounded-full bg-[#0B0D11] text-white px-3.5 py-1.5 text-xs font-bold">
             {service.platform === 'Both' ? 'Android + iOS' : service.platform}
           </span>
         </div>
