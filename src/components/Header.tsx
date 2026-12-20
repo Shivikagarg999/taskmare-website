@@ -105,10 +105,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onNavigateHome })
         className="fixed top-0 inset-x-0 z-40 px-3 sm:px-5 pt-3 sm:pt-5 pointer-events-none"
       >
         <div
-          className={`pointer-events-auto mx-auto max-w-5xl flex items-center justify-between gap-3 rounded-full pl-2.5 pr-2 py-2 transition-all duration-300 border ${
+          className={`pointer-events-auto mx-auto flex items-center justify-between gap-3 rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] border ${
             isScrolled
-              ? 'bg-white/90 dark:bg-[#10141C]/90 backdrop-blur-md border-black/5 dark:border-white/10 shadow-[0_12px_32px_-16px_rgba(16,24,39,0.35)]'
-              : 'bg-white/75 dark:bg-white/[0.04] backdrop-blur-sm border-white/80 dark:border-white/10 shadow-[0_8px_24px_-18px_rgba(16,24,39,0.4)]'
+              ? 'max-w-6xl pl-3 pr-2 py-2 bg-white/90 dark:bg-[#0B0D11]/90 backdrop-blur-md border-black/[0.06] dark:border-white/10 shadow-[0_16px_40px_-22px_rgba(0,0,0,0.45)]'
+              : 'max-w-[1340px] px-3 sm:px-6 lg:px-8 py-3 bg-transparent border-transparent'
           }`}
         >
           {/* Brand */}
@@ -125,13 +125,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onNavigateHome })
             aria-label="Taskmare Labs - Home"
           >
             <Logo />
-            <span className="hidden sm:inline text-[15px] font-extrabold tracking-tight text-[#101827] dark:text-white">
+            <span className="hidden sm:inline font-heading text-[17px] font-bold tracking-[-0.03em] text-[#0B0D11] dark:text-white">
               Taskmare<span className="text-[#E11D48]">.</span>
             </span>
           </a>
 
           {/* Desktop nav */}
-          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-1 text-[13.5px] font-semibold">
+          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-0.5 p-1 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06] text-[13.5px] font-semibold">
             {NAV_LINKS.map((link) => {
               const isActive = active === link.href;
               return (
@@ -140,13 +140,20 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onNavigateHome })
                   href={link.href}
                   onClick={(e) => goToSection(e, link.href)}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`px-3.5 py-2 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48] ${
+                  className={`relative px-4 py-2 rounded-full transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0D11] dark:focus-visible:ring-white ${
                     isActive
-                      ? 'text-[#E11D48]'
-                      : 'text-neutral-600 dark:text-neutral-300 hover:text-[#101827] dark:hover:text-white'
+                      ? 'text-white dark:text-[#0B0D11]'
+                      : 'text-neutral-600 dark:text-neutral-300 hover:text-[#0B0D11] dark:hover:text-white'
                   }`}
                 >
-                  {link.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-full bg-[#0B0D11] dark:bg-white shadow-[0_6px_16px_-8px_rgba(0,0,0,0.6)]"
+                    />
+                  )}
+                  <span className="relative">{link.label}</span>
                 </a>
               );
             })}
@@ -157,29 +164,29 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onNavigateHome })
             <button
               type="button"
               onClick={toggleTheme}
-              className="w-10 h-10 inline-flex items-center justify-center rounded-full text-neutral-700 dark:text-neutral-200 hover:bg-black/5 dark:hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
+              className="w-10 h-10 inline-flex items-center justify-center rounded-full border border-black/10 dark:border-white/15 text-[#0B0D11] dark:text-white hover:bg-[#0B0D11] hover:text-white dark:hover:bg-white dark:hover:text-[#0B0D11] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0D11]"
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             >
-              {theme === 'dark' ? <Sun className="w-[18px] h-[18px] text-amber-400" aria-hidden="true" /> : <Moon className="w-[18px] h-[18px]" aria-hidden="true" />}
+              {theme === 'dark' ? <Sun className="w-[17px] h-[17px]" aria-hidden="true" /> : <Moon className="w-[17px] h-[17px]" aria-hidden="true" />}
             </button>
 
             <button
               type="button"
               onClick={() => onOpenEnquiry()}
-              className="btn-pill btn-pill-ink text-[13px] pl-4 pr-1.5 py-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#E11D48]"
+              className="group btn-pill btn-pill-ink text-[13px] pl-5 pr-1.5 py-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#E11D48]"
             >
               <span className="hidden sm:inline">Submit Inquiry</span>
               <span className="sm:hidden">Inquire</span>
-              <span className="w-7 h-7 rounded-full bg-[#E11D48] text-white inline-flex items-center justify-center">
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <span className="w-7 h-7 rounded-full bg-white text-[#0B0D11] dark:bg-[#0B0D11] dark:text-white inline-flex items-center justify-center">
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" aria-hidden="true" />
               </span>
             </button>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-full bg-black/5 dark:bg-white/10 text-neutral-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
+              className="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-full border border-black/10 dark:border-white/15 text-neutral-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"

@@ -12,7 +12,7 @@ const Row: React.FC<{ words: string[]; className: string; textClass: string }> =
       {repeated.map((w, i) => (
         <span key={i} className="flex items-center">
           <span className={`whitespace-nowrap ${textClass}`}>{w}</span>
-          <span className="mx-6 sm:mx-10 text-2xl sm:text-4xl">✦</span>
+          <span className="mx-6 sm:mx-10 w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-current opacity-60" />
         </span>
       ))}
     </div>

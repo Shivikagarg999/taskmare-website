@@ -1,9 +1,21 @@
 import React, { useRef } from 'react';
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
-import { ArrowRight, Smartphone, Sparkles, MessageSquare, GitBranch, ShieldCheck } from 'lucide-react';
-import { BRAND_ASSETS, TECH_STACK } from '../data/siteContent';
-import { BrandSwoosh } from './ui/Studio';
-import { EASE, Magnetic, Marquee, SplitHeadline } from './ui/Motion';
+import { motion, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react';
+import {
+  ArrowRight,
+  Smartphone,
+  Rocket,
+  Cpu,
+  Code2,
+  CreditCard,
+  Database,
+  IndianRupee,
+  Cloud,
+  MessageSquare,
+  GitBranch,
+  ShieldCheck,
+} from 'lucide-react';
+import { TECH_STACK } from '../data/siteContent';
+import { EASE, Magnetic, Marquee } from './ui/Motion';
 
 interface HeroProps {
   onOpenEnquiry: (platform?: 'Android' | 'iOS' | 'Both') => void;
@@ -17,185 +29,227 @@ const PROOF = [
   { icon: ShieldCheck, label: '100% source code ownership' },
 ];
 
-/** Phones showcase with a mouse-follow 3D tilt and two pinned labels. */
-const Showcase: React.FC = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-8, 8]), { stiffness: 150, damping: 18 });
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [6, -6]), { stiffness: 150, damping: 18 });
+/* Inline dark pill with a tilted white icon tile (decorative). */
+const InlinePill: React.FC<{ icon: React.ElementType; delay: number; tileSide?: 'left' | 'right' }> = ({
+  icon: Icon,
+  delay,
+  tileSide = 'right',
+}) => (
+  <span aria-hidden="true" className="relative inline-block align-middle mx-[0.14em] -translate-y-[0.05em] h-[0.78em] w-[1.7em]">
+    <motion.span
+      initial={{ scaleX: 0, opacity: 0 }}
+      animate={{ scaleX: 1, opacity: 1 }}
+      transition={{ duration: 0.9, ease: EASE, delay }}
+      className={`absolute inset-0 rounded-full bg-gradient-to-b from-[#3A3D44] via-[#16181D] to-[#050608] shadow-[inset_0_2px_0_rgba(255,255,255,0.18),0_18px_30px_-14px_rgba(0,0,0,0.6)] dark:from-[#F4F4F5] dark:via-[#E4E4E7] dark:to-[#C9C9CF] ${
+        tileSide === 'right' ? 'origin-left' : 'origin-right'
+      }`}
+    />
+    <motion.span
+      initial={{ scale: 0, rotate: tileSide === 'right' ? -40 : 40 }}
+      animate={{ scale: 1, rotate: tileSide === 'right' ? 12 : -12 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 16, delay: delay + 0.45 }}
+      className={`absolute top-[-0.12em] w-[0.66em] h-[0.66em] rounded-[0.18em] bg-white shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)] border border-black/5 flex items-center justify-center ${
+        tileSide === 'right' ? 'right-[0.1em]' : 'left-[0.1em]'
+      }`}
+    >
+      <Icon className="w-[52%] h-[52%] text-[#0B0D11]" strokeWidth={2.2} />
+    </motion.span>
+  </span>
+);
 
-  const onMove = (e: React.PointerEvent) => {
-    if (e.pointerType !== 'mouse' || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  };
-  const reset = () => {
-    mx.set(0);
-    my.set(0);
-  };
+/* Floating icon tiles with depth (mouse parallax + gentle bob). */
+type Tile = {
+  icon: React.ElementType;
+  pos: React.CSSProperties;
+  size: number;
+  rotate: number;
+  depth: number;
+  blur?: number;
+  accent?: boolean;
+  mobile?: boolean;
+};
 
+const TILES: Tile[] = [
+  { icon: Smartphone, pos: { top: '13%', left: '9%' }, size: 62, rotate: -14, depth: 38 },
+  { icon: Code2, pos: { top: '9%', left: '47%' }, size: 48, rotate: 10, depth: 22, blur: 2.5 },
+  { icon: Cpu, pos: { top: '17%', right: '9%' }, size: 70, rotate: 12, depth: 55, accent: true },
+  { icon: CreditCard, pos: { top: '47%', left: '2.5%' }, size: 46, rotate: -8, depth: 18, blur: 3.5 },
+  { icon: Database, pos: { top: '44%', right: '3%' }, size: 54, rotate: -10, depth: 32, blur: 1.5 },
+  { icon: IndianRupee, pos: { bottom: '34%', left: '58%' }, size: 42, rotate: 16, depth: 60 },
+  { icon: Cloud, pos: { bottom: '36%', right: '22%' }, size: 38, rotate: -18, depth: 14, blur: 4 },
+];
+
+const FloatingTile: React.FC<{ tile: Tile; index: number; mx: MotionValue<number>; my: MotionValue<number> }> = ({
+  tile,
+  index,
+  mx,
+  my,
+}) => {
+  const x = useTransform(mx, (v) => v * tile.depth);
+  const y = useTransform(my, (v) => v * tile.depth);
+  const Icon = tile.icon;
   return (
-    <div ref={ref} onPointerMove={onMove} onPointerLeave={reset} className="relative mx-auto w-full max-w-[560px] [perspective:1200px]">
-      {/* Soft brand glow */}
-      <div aria-hidden="true" className="absolute inset-[8%] rounded-[40px] bg-[#E11D48]/35 blur-[70px]" />
-
-      <motion.div style={{ rotateX, rotateY }} className="relative will-change-transform [transform-style:preserve-3d]">
-        <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] border-[6px] border-white dark:border-white/10 bg-neutral-900 shadow-[0_40px_80px_-30px_rgba(16,24,39,0.55)] aspect-[4/3]">
-          <img
-            src={BRAND_ASSETS.heroGraphic}
-            alt="Custom mobile apps designed and built by Taskmare Labs"
-            className="absolute inset-0 w-full h-full object-cover"
-            loading="eager"
-            decoding="async"
-            onError={(e) => {
-              e.currentTarget.onerror = null;
-              e.currentTarget.src = '/assets/taskmare/home-graphics.png';
-            }}
-          />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-        </div>
-
-        {/* Pinned label: platforms */}
-        <div
-          style={{ transform: 'translateZ(40px)' }}
-          className="absolute -left-3 sm:-left-8 top-6 sm:top-10 flex items-center gap-2.5 rounded-2xl bg-white dark:bg-[#1A1F2B] border border-black/5 dark:border-white/10 pl-2 pr-4 py-2 shadow-[0_18px_40px_-16px_rgba(16,24,39,0.45)]"
-        >
-          <span className="w-9 h-9 rounded-xl bg-gradient-to-b from-[#FB7185] to-[#BE123C] text-white inline-flex items-center justify-center">
-            <Smartphone className="w-4 h-4" aria-hidden="true" />
-          </span>
-          <span className="leading-tight">
-            <span className="block text-[13px] font-bold text-[#101827] dark:text-white">Android &amp; iOS</span>
-            <span className="block text-[11px] font-medium text-neutral-500 dark:text-neutral-400">Kotlin · Swift · Flutter</span>
-          </span>
-        </div>
-
-        {/* Pinned label: AI */}
-        <div
-          style={{ transform: 'translateZ(60px)' }}
-          className="absolute -right-3 sm:-right-6 -bottom-5 sm:-bottom-6 flex items-center gap-2.5 rounded-2xl bg-[#101827] dark:bg-white pl-2 pr-4 py-2 shadow-[0_18px_40px_-16px_rgba(16,24,39,0.6)]"
-        >
-          <span className="w-9 h-9 rounded-xl bg-white/10 dark:bg-[#E11D48]/10 text-[#FB7185] dark:text-[#E11D48] inline-flex items-center justify-center">
-            <Sparkles className="w-4 h-4" aria-hidden="true" />
-          </span>
-          <span className="leading-tight">
-            <span className="block text-[13px] font-bold text-white dark:text-[#101827]">AI built in</span>
-            <span className="block text-[11px] font-medium text-white/55 dark:text-neutral-500">Gemini · Claude · RAG</span>
-          </span>
+    <motion.div
+      aria-hidden="true"
+      style={{ ...tile.pos, x, y }}
+      className={`absolute z-0 will-change-transform ${tile.mobile ? '' : 'hidden md:block'}`}
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.4, rotate: tile.rotate - 30 }}
+        animate={{ opacity: 1, scale: 1, rotate: tile.rotate }}
+        transition={{ type: 'spring', stiffness: 140, damping: 15, delay: 0.5 + index * 0.08 }}
+      >
+        <div className={index % 2 ? 'bob-slow' : 'bob'} style={{ filter: tile.blur ? `blur(${tile.blur}px)` : undefined }}>
+          <div
+            className="rounded-[26%] bg-white dark:bg-[#1A1D24] border border-black/[0.06] dark:border-white/10 shadow-[0_20px_40px_-18px_rgba(0,0,0,0.35)] flex items-center justify-center"
+            style={{ width: tile.size, height: tile.size }}
+          >
+            <Icon
+              className={tile.accent ? 'text-[#E11D48]' : 'text-[#0B0D11] dark:text-white'}
+              style={{ width: tile.size * 0.42, height: tile.size * 0.42 }}
+              strokeWidth={2}
+            />
+          </div>
         </div>
       </motion.div>
-    </div>
+    </motion.div>
   );
 };
 
+/* Word that rises from behind a mask. */
+const Word: React.FC<{ children: React.ReactNode; delay: number; className?: string }> = ({ children, delay, className = '' }) => (
+  <span className="inline-block overflow-hidden align-bottom pb-[0.1em] -mb-[0.1em]">
+    <motion.span
+      className={`inline-block will-change-transform ${className}`}
+      initial={{ y: '110%' }}
+      animate={{ y: '0%' }}
+      transition={{ duration: 1, ease: EASE, delay }}
+    >
+      {children}
+    </motion.span>
+  </span>
+);
+
 export const Hero: React.FC<HeroProps> = ({ onOpenEnquiry }) => {
   const ref = useRef<HTMLElement>(null);
+
+  // Mouse parallax (motion values only; no React re-renders)
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const mx = useSpring(rawX, { stiffness: 60, damping: 18 });
+  const my = useSpring(rawY, { stiffness: 60, damping: 18 });
+  const onMove = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse' || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    rawX.set((e.clientX - r.left) / r.width - 0.5);
+    rawY.set((e.clientY - r.top) / r.height - 0.5);
+  };
+
+  // Scroll parallax
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -90]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
-  const orbitY = useTransform(scrollYProgress, [0, 1], [0, 50]);
-  const swooshY = useTransform(scrollYProgress, [0, 1], [0, 140]);
+  const headY = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const headOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.15]);
+
+  const w = (i: number) => 0.12 + i * 0.07;
+  const muted = 'text-neutral-400 dark:text-neutral-500';
 
   return (
-    <section ref={ref} id="hero" aria-labelledby="hero-heading" className="relative px-2 sm:px-3 pt-2 sm:pt-3">
-      <div className="hero-sheet relative overflow-hidden rounded-[28px] sm:rounded-[40px] border border-white/70 dark:border-white/5">
-        <motion.div style={{ y: swooshY }} className="absolute -right-[70%] top-[52%] h-[62%] sm:-right-[20%] sm:top-[-12%] sm:h-[110%] lg:-right-[6%] aspect-square pointer-events-none [mask-image:linear-gradient(to_bottom,transparent,#000_30%)] sm:[mask-image:none]">
-          <BrandSwoosh className="w-full h-full opacity-80 dark:opacity-70" />
-        </motion.div>
-        <div aria-hidden="true" className="absolute inset-0 grid-bg-light opacity-50 [mask-image:radial-gradient(60%_60%_at_30%_45%,#000,transparent)]" />
+    <section ref={ref} id="hero" aria-labelledby="hero-heading" onPointerMove={onMove} className="relative px-2 sm:px-3 pt-2 sm:pt-3">
+      <div className="relative overflow-hidden rounded-[28px] sm:rounded-[40px] bg-white dark:bg-[#0B0D11] border border-black/[0.04] dark:border-white/5">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_40%,transparent_55%,rgba(0,0,0,0.035))] dark:bg-[radial-gradient(80%_60%_at_50%_40%,transparent_55%,rgba(0,0,0,0.5))]"
+        />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-28 sm:pt-36 pb-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-6 items-center">
-          {/* Copy */}
-          <motion.div style={{ y: textY, opacity: textOpacity }} className="lg:col-span-7">
-            <SplitHeadline
-              as="h1"
+        {TILES.map((tile, i) => (
+          <FloatingTile key={i} tile={tile} index={i} mx={mx} my={my} />
+        ))}
+
+        <div className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-14 pt-32 sm:pt-36 lg:pt-40">
+          <motion.div style={{ y: headY, opacity: headOpacity }}>
+            <h1
               id="hero-heading"
-              animateOnMount
-              delay={0.15}
-              className="font-heading font-bold text-[#101827] dark:text-white tracking-tight leading-[1.02] text-[40px] sm:text-6xl xl:text-[78px]"
-              segments={[
-                'Custom Mobile App &',
-                { text: 'Software Development', className: 'text-[#E11D48]' },
-                'Company',
-                { text: 'in India', className: 'text-fade' },
-              ]}
-            />
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 0.75 }}
-              className="mt-6 text-[15px] sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-xl"
+              className="font-heading font-semibold text-[#0B0D11] dark:text-white leading-[0.98] tracking-[-0.045em]! text-[42px] sm:text-[6.3vw] xl:text-[98px]"
             >
-              We design and engineer custom Android mobile apps, iOS applications, Flutter builds, and custom business software from scratch. Speak directly with senior developers on WhatsApp, test interactive staging builds on your phone every two weeks, and own 100% of your source code from day one.
-            </motion.p>
+              <span className="block">
+                <Word delay={w(0)}>Custom</Word> <Word delay={w(1)}>Mobile</Word> <Word delay={w(2)}>App</Word>
+                <InlinePill icon={Smartphone} delay={0.45} />
+              </span>
+              <span className="block sm:pl-[0.9em]">
+                <Word delay={w(3)}>&amp;</Word> <Word delay={w(4)}>Software</Word> <Word delay={w(5)}>Development</Word>
+              </span>
+              <span className="block">
+                <InlinePill icon={Rocket} delay={0.75} tileSide="left" />
+                <Word delay={w(6)}>Company</Word> <Word delay={w(7)} className={muted}>in</Word>{' '}
+                <Word delay={w(8)} className={muted}>
+                  India<span className="text-[#E11D48]">.</span>
+                </Word>
+              </span>
+            </h1>
+          </motion.div>
 
+          {/* Bottom row */}
+          <div className="mt-10 sm:mt-14 lg:mt-16 pb-10 sm:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 0.9 }}
-              className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
+              transition={{ duration: 0.9, ease: EASE, delay: 1 }}
+              className="lg:col-span-6"
             >
-              <Magnetic>
-                <button
-                  type="button"
-                  onClick={() => onOpenEnquiry()}
-                  className="group btn-pill btn-pill-ink w-full text-sm sm:text-[15px] pl-6 pr-2 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48] focus-visible:ring-offset-2"
+              <p className="text-[14px] sm:text-[15px] text-neutral-500 dark:text-neutral-400 leading-relaxed max-w-md">
+                We design and engineer custom Android mobile apps, iOS applications, Flutter builds, and custom business software from scratch. Speak directly with senior developers on WhatsApp, test interactive staging builds on your phone every two weeks, and own 100% of your source code from day one.
+              </p>
+              <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <Magnetic>
+                  <button
+                    type="button"
+                    onClick={() => onOpenEnquiry()}
+                    className="group btn-pill w-full bg-[#0B0D11] text-white dark:bg-white dark:text-[#0B0D11] text-sm sm:text-[15px] pl-6 pr-2 py-2 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48] focus-visible:ring-offset-2"
+                  >
+                    <span className="whitespace-nowrap">Get Free Project Estimate (₹ INR)</span>
+                    <span className="w-9 h-9 rounded-full bg-white text-[#0B0D11] dark:bg-[#0B0D11] dark:text-white inline-flex items-center justify-center transition-transform duration-300 group-hover:rotate-[-45deg]">
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                  </button>
+                </Magnetic>
+                <a
+                  href="#services"
+                  className="whitespace-nowrap text-sm sm:text-[15px] font-bold text-[#0B0D11] dark:text-white px-4 py-3 text-center underline decoration-black/20 dark:decoration-white/30 underline-offset-[6px] hover:decoration-[#E11D48] transition-colors"
                 >
-                  <span>Get Free Project Estimate (₹ INR)</span>
-                  <span className="w-9 h-9 rounded-full bg-[#E11D48] text-white inline-flex items-center justify-center transition-transform duration-300 group-hover:rotate-[-45deg]">
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                </button>
-              </Magnetic>
-              <Magnetic>
-                <a href="#services" className="btn-pill btn-pill-light w-full text-sm sm:text-[15px] px-6 py-3.5">
                   Explore Services
                 </a>
-              </Magnetic>
+              </div>
             </motion.div>
 
             <motion.ul
               initial="hidden"
               animate="show"
-              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 1.05 } } }}
-              className="mt-10 flex flex-wrap gap-x-6 gap-y-3"
+              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 1.15 } } }}
+              className="lg:col-span-5 lg:col-start-8 flex flex-col gap-3 lg:items-end"
             >
               {PROOF.map(({ icon: Icon, label }) => (
                 <motion.li
                   key={label}
-                  variants={{ hidden: { opacity: 0, x: -10 }, show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: EASE } } }}
-                  className="flex items-center gap-2 text-[13px] font-semibold text-neutral-600 dark:text-neutral-300"
+                  variants={{ hidden: { opacity: 0, x: 12 }, show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: EASE } } }}
+                  className="flex items-center gap-2.5 text-[13px] font-semibold text-neutral-600 dark:text-neutral-300"
                 >
-                  <span className="w-7 h-7 rounded-full bg-[#E11D48]/10 text-[#E11D48] inline-flex items-center justify-center">
+                  <span className="w-7 h-7 rounded-full border border-black/10 dark:border-white/15 inline-flex items-center justify-center">
                     <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                   </span>
                   {label}
                 </motion.li>
               ))}
             </motion.ul>
-          </motion.div>
-
-          {/* Orbit visual */}
-          <motion.div
-            style={{ y: orbitY }}
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.3, ease: EASE, delay: 0.3 }}
-            className="lg:col-span-5 px-6 sm:px-0"
-          >
-            <Showcase />
-          </motion.div>
+          </div>
         </div>
 
         {/* Tech marquee */}
-        <div className="relative z-10 border-t border-black/5 dark:border-white/10 py-5 mt-6">
+        <div className="relative z-10 border-t border-black/[0.06] dark:border-white/10 py-5">
           <Marquee
             items={MARQUEE_ITEMS}
             speed={55}
-            itemClassName="text-sm sm:text-base font-bold text-neutral-500 dark:text-neutral-400 whitespace-nowrap"
-            separator={<span className="text-[#E11D48]">✦</span>}
+            itemClassName="text-sm sm:text-base font-semibold text-neutral-400 dark:text-neutral-500 whitespace-nowrap"
+            separator={<span className="w-1.5 h-1.5 rounded-full bg-neutral-300 dark:bg-neutral-600" />}
           />
         </div>
       </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { TECH_STACK } from '../data/siteContent';
-import { Smartphone, Globe, Server, Sparkles, CreditCard, Truck, ArrowUpRight } from 'lucide-react';
+import { Smartphone, Globe, Server, BrainCircuit, CreditCard, Truck, ArrowUpRight } from 'lucide-react';
 import { SectionTag } from './ui/Studio';
 import { FadeUp, Magnetic, Marquee, SplitHeadline, Stagger, StaggerItem } from './ui/Motion';
 
@@ -8,16 +8,15 @@ interface TechStackSectionProps {
   onOpenEnquiry?: () => void;
 }
 
-const ICONS: Record<string, React.ElementType> = {
-  'Mobile & Android': Smartphone,
-  'Web & SaaS': Globe,
-  'Backend & APIs': Server,
-  'Indian Fintech & Rails': CreditCard,
-  'AI & Bharat Intelligence': Sparkles,
-  'Data & Logistics': Truck,
+const LOOKS: Record<string, { icon: React.ElementType; bg: string; ink: string; tag: string }> = {
+  'Mobile & Android': { icon: Smartphone, bg: 'from-[#6E9E98] to-[#B5D0CB]', ink: 'text-[#4E7F79]', tag: 'Mobile' },
+  'Web & SaaS': { icon: Globe, bg: 'from-[#0F141B] to-[#26303D]', ink: 'text-[#101827]', tag: 'Web' },
+  'Backend & APIs': { icon: Server, bg: 'from-[#B97C4B] to-[#E2B88E]', ink: 'text-[#9A5F31]', tag: 'Backend' },
+  'Indian Fintech & Rails': { icon: CreditCard, bg: 'from-[#2F95CF] to-[#86C9EE]', ink: 'text-[#2386BF]', tag: 'Fintech' },
+  'AI & Bharat Intelligence': { icon: BrainCircuit, bg: 'from-[#E9677D] to-[#F7B2BC]', ink: 'text-[#E11D48]', tag: 'AI' },
+  'Data & Logistics': { icon: Truck, bg: 'from-[#4F9EE6] to-[#B4DAFA]', ink: 'text-[#2F7FC9]', tag: 'Data & Ops' },
 };
 
-const FEATURED = 'AI & Bharat Intelligence';
 const ALL_ITEMS = TECH_STACK.flatMap((t) => t.items);
 const HALF = Math.ceil(ALL_ITEMS.length / 2);
 
@@ -60,59 +59,43 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({ onOpenEnquir
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Stagger className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <Stagger className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:auto-rows-[300px]">
           {TECH_STACK.map((tech, i) => {
-            const Icon = ICONS[tech.category] ?? Server;
-            const featured = tech.category === FEATURED;
+            const look = LOOKS[tech.category] ?? LOOKS['Backend & APIs'];
+            const Icon = look.icon;
+            const wide = i === 0 || i === TECH_STACK.length - 1;
             return (
-              <StaggerItem key={tech.category}>
-                <div
-                  className={`group h-full rounded-[28px] p-6 sm:p-7 flex flex-col transition-transform duration-300 hover:-translate-y-1 ${
-                    featured ? 'surface-ink' : 'surface'
-                  }`}
+              <StaggerItem key={tech.category} className={wide ? 'sm:col-span-2' : ''}>
+                <article
+                  className={`group relative h-full min-h-[280px] overflow-hidden rounded-[22px] p-6 sm:p-7 flex flex-col bg-gradient-to-br ${look.bg} shadow-[0_18px_40px_-24px_rgba(16,24,39,0.45)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5`}
                 >
-                  <div className="flex items-start justify-between">
-                    <span
-                      className={`w-12 h-12 rounded-2xl inline-flex items-center justify-center transition-transform duration-500 group-hover:rotate-[-12deg] group-hover:scale-110 ${
-                        featured
-                          ? 'bg-gradient-to-b from-[#FB7185] to-[#BE123C] text-white shadow-[0_10px_24px_-8px_rgba(225,29,72,0.8)]'
-                          : 'bg-[#E11D48]/8 text-[#E11D48] dark:bg-[#E11D48]/15'
-                      }`}
-                    >
-                      <Icon className="w-5 h-5" aria-hidden="true" />
-                    </span>
-                    <span className={`text-sm font-mono ${featured ? 'text-white/50' : 'text-neutral-400'}`}>
-                      ({String(i + 1).padStart(2, '0')})
-                    </span>
-                  </div>
+                  {/* soft light sweep */}
+                  <span aria-hidden="true" className="pointer-events-none absolute -top-24 -left-16 w-72 h-72 rounded-full bg-white/25 blur-3xl" />
 
-                  <h3 className={`mt-6 text-xl font-bold tracking-tight ${featured ? 'text-white' : 'text-[#101827] dark:text-white'}`}>
+                  <span className="relative text-[10px] font-semibold uppercase tracking-[0.14em] text-white/75">{look.tag}</span>
+                  <h3 className={`relative mt-3 font-heading font-bold tracking-tight text-white leading-[1.12] text-[22px] sm:text-[24px] ${wide ? 'max-w-[15rem]' : 'max-w-[11rem]'}`}>
                     {tech.category}
                   </h3>
+                  <p className={`relative mt-2.5 text-[12px] leading-relaxed text-white/80 ${wide ? 'max-w-[16rem]' : 'max-w-[10.5rem]'}`}>
+                    {tech.items.slice(0, 3).join(' · ')}
+                  </p>
 
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {tech.items.map((item) => (
-                      <span
-                        key={item}
-                        className={
-                          featured
-                            ? 'chip-ink !text-[11.5px]'
-                            : 'inline-flex items-center px-3 py-1.5 rounded-full text-[11.5px] font-semibold text-neutral-600 dark:text-neutral-300 bg-black/[0.035] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06]'
-                        }
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
+                  <span className={`relative mt-auto self-start inline-flex items-center rounded-md bg-white px-3.5 py-2 text-[11px] font-semibold shadow-sm ${look.ink}`}>
+                    {tech.items.length} technologies
+                  </span>
 
-                  <div className={`mt-auto pt-6 flex items-center justify-between text-[11px] font-mono ${featured ? 'text-white/50' : 'text-neutral-400'}`}>
-                    <span>Stack Tier</span>
-                    <span className="inline-flex items-center gap-1.5 font-bold text-[#E11D48]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#E11D48]" />
-                      Production Ready
-                    </span>
-                  </div>
-                </div>
+                  {/* floating object */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inline-flex items-center justify-center rounded-[26px] bg-white shadow-[0_24px_40px_-18px_rgba(16,24,39,0.55)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:rotate-[-4deg] ${look.ink} ${
+                      wide
+                        ? 'right-6 sm:right-10 top-1/2 -translate-y-1/2 w-24 h-24 sm:w-32 sm:h-32 rotate-[10deg]'
+                        : '-right-3 -bottom-3 w-24 h-24 sm:w-28 sm:h-28 rotate-[-12deg]'
+                    }`}
+                  >
+                    <Icon className={wide ? 'w-10 h-10 sm:w-14 sm:h-14' : 'w-10 h-10 sm:w-12 sm:h-12'} strokeWidth={1.6} />
+                  </span>
+                </article>
               </StaggerItem>
             );
           })}
