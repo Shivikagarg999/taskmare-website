@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
-import { ArrowRight, Smartphone, Sparkles, Code2, CreditCard, Server, Database, MessageSquare, GitBranch, ShieldCheck } from 'lucide-react';
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
+import { ArrowRight, Smartphone, Sparkles, MessageSquare, GitBranch, ShieldCheck } from 'lucide-react';
 import { BRAND_ASSETS, TECH_STACK } from '../data/siteContent';
 import { BrandSwoosh } from './ui/Studio';
 import { EASE, Magnetic, Marquee, SplitHeadline } from './ui/Motion';
@@ -17,80 +17,90 @@ const PROOF = [
   { icon: ShieldCheck, label: '100% source code ownership' },
 ];
 
-/** Icon badge that sits on an orbit ring and counter-rotates to stay upright. */
-const OrbitBadge: React.FC<{
-  icon: React.ElementType;
-  pos: string;
-  duration: number;
-  ringReversed?: boolean;
-  tone?: 'brand' | 'light';
-  label?: string;
-  labelTone?: 'ink' | 'light';
-}> = ({ icon: Icon, pos, duration, ringReversed = false, tone = 'light', label, labelTone = 'light' }) => (
-  <span className={`absolute -translate-x-1/2 -translate-y-1/2 ${pos}`}>
-    <span
-      className="orbit-counter block"
-      style={{ animationDuration: `${duration}s`, animationDirection: ringReversed ? 'normal' : 'reverse' }}
-    >
-      <span
-        className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-[0_14px_30px_-12px_rgba(16,24,39,0.45)] ${
-          tone === 'brand'
-            ? 'bg-gradient-to-b from-[#FB7185] to-[#BE123C] text-white'
-            : 'bg-white text-[#E11D48] dark:bg-[#1A1F2B] border border-black/5 dark:border-white/10'
-        }`}
-      >
-        <Icon className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
-      </span>
-      {label && (
-        <span
-          className={`absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] sm:text-xs font-bold shadow-lg ${
-            labelTone === 'ink'
-              ? 'bg-[#101827] text-white dark:bg-white dark:text-[#101827]'
-              : 'bg-white text-[#101827] dark:bg-[#1A1F2B] dark:text-white border border-black/5 dark:border-white/10'
-          }`}
-        >
-          {label}
-        </span>
-      )}
-    </span>
-  </span>
-);
+/** Phones showcase with a mouse-follow 3D tilt and two pinned labels. */
+const Showcase: React.FC = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-8, 8]), { stiffness: 150, damping: 18 });
+  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [6, -6]), { stiffness: 150, damping: 18 });
 
-const Orbit: React.FC = () => (
-  <div className="relative aspect-square w-full max-w-[340px] sm:max-w-[460px] lg:max-w-[520px] mx-auto">
-    {/* Outer ring */}
-    <div className="orbit-ring z-10 border border-dashed border-black/10 dark:border-white/10" style={{ animationDuration: '60s' }}>
-      <OrbitBadge icon={Smartphone} pos="left-1/2 top-0" duration={60} tone="brand" label="Android & iOS" labelTone="ink" />
-      <OrbitBadge icon={CreditCard} pos="left-[6.7%] top-[75%]" duration={60} label="UPI · Razorpay" />
-      <OrbitBadge icon={Database} pos="left-[93.3%] top-[75%]" duration={60} label="Cloud & APIs" />
+  const onMove = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse' || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width - 0.5);
+    my.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const reset = () => {
+    mx.set(0);
+    my.set(0);
+  };
+
+  return (
+    <div ref={ref} onPointerMove={onMove} onPointerLeave={reset} className="relative mx-auto w-full max-w-[560px] [perspective:1200px]">
+      {/* Soft brand glow */}
+      <div aria-hidden="true" className="absolute inset-[8%] rounded-[40px] bg-[#E11D48]/35 blur-[70px]" />
+
+      <motion.div style={{ rotateX, rotateY }} className="relative will-change-transform [transform-style:preserve-3d]">
+        <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] border-[6px] border-white dark:border-white/10 bg-neutral-900 shadow-[0_40px_80px_-30px_rgba(16,24,39,0.55)] aspect-[4/3]">
+          <img
+            src={BRAND_ASSETS.heroGraphic}
+            alt="Custom mobile apps designed and built by Taskmare Labs"
+            className="absolute inset-0 w-full h-full object-cover"
+            loading="eager"
+            decoding="async"
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = '/assets/taskmare/home-graphics.png';
+            }}
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+        </div>
+
+        {/* Pinned label: platforms */}
+        <div
+          style={{ transform: 'translateZ(40px)' }}
+          className="absolute -left-3 sm:-left-8 top-6 sm:top-10 flex items-center gap-2.5 rounded-2xl bg-white dark:bg-[#1A1F2B] border border-black/5 dark:border-white/10 pl-2 pr-4 py-2 shadow-[0_18px_40px_-16px_rgba(16,24,39,0.45)]"
+        >
+          <span className="w-9 h-9 rounded-xl bg-gradient-to-b from-[#FB7185] to-[#BE123C] text-white inline-flex items-center justify-center">
+            <Smartphone className="w-4 h-4" aria-hidden="true" />
+          </span>
+          <span className="leading-tight">
+            <span className="block text-[13px] font-bold text-[#101827] dark:text-white">Android &amp; iOS</span>
+            <span className="block text-[11px] font-medium text-neutral-500 dark:text-neutral-400">Kotlin · Swift · Flutter</span>
+          </span>
+        </div>
+
+        {/* Pinned label: AI */}
+        <div
+          style={{ transform: 'translateZ(60px)' }}
+          className="absolute -right-3 sm:-right-6 -bottom-5 sm:-bottom-6 flex items-center gap-2.5 rounded-2xl bg-[#101827] dark:bg-white pl-2 pr-4 py-2 shadow-[0_18px_40px_-16px_rgba(16,24,39,0.6)]"
+        >
+          <span className="w-9 h-9 rounded-xl bg-white/10 dark:bg-[#E11D48]/10 text-[#FB7185] dark:text-[#E11D48] inline-flex items-center justify-center">
+            <Sparkles className="w-4 h-4" aria-hidden="true" />
+          </span>
+          <span className="leading-tight">
+            <span className="block text-[13px] font-bold text-white dark:text-[#101827]">AI built in</span>
+            <span className="block text-[11px] font-medium text-white/55 dark:text-neutral-500">Gemini · Claude · RAG</span>
+          </span>
+        </div>
+      </motion.div>
     </div>
-    {/* Inner ring */}
-    <div className="orbit-ring inset-[19%] border border-black/[0.07] dark:border-white/[0.08]" style={{ animationDuration: '38s', animationDirection: 'reverse' }}>
-      <OrbitBadge icon={Sparkles} pos="left-[93.3%] top-[25%]" duration={38} ringReversed />
-      <OrbitBadge icon={Code2} pos="left-[6.7%] top-[25%]" duration={38} ringReversed />
-      <OrbitBadge icon={Server} pos="left-1/2 top-full" duration={38} ringReversed tone="brand" />
-    </div>
-    {/* Core */}
-    <div className="absolute inset-[34%] rounded-full bg-[radial-gradient(circle_at_32%_28%,#FFD1D9_0%,#FB7185_18%,#E11D48_46%,#881337_80%,#3B0716_100%)] shadow-[0_40px_80px_-20px_rgba(225,29,72,0.7),inset_0_-12px_30px_rgba(0,0,0,0.35),inset_0_10px_24px_rgba(255,255,255,0.35)] flex items-center justify-center">
-      <span className="w-[46%] h-[46%] rounded-[30%] bg-white/95 shadow-xl flex items-center justify-center rotate-[-8deg]">
-        <img src={BRAND_ASSETS.logo} alt="" className="w-[70%] h-[70%] object-contain" />
-      </span>
-    </div>
-  </div>
-);
+  );
+};
 
 export const Hero: React.FC<HeroProps> = ({ onOpenEnquiry }) => {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const textY = useTransform(scrollYProgress, [0, 1], [0, -90]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
-  const orbitY = useTransform(scrollYProgress, [0, 1], [0, 70]);
+  const orbitY = useTransform(scrollYProgress, [0, 1], [0, 50]);
   const swooshY = useTransform(scrollYProgress, [0, 1], [0, 140]);
 
   return (
     <section ref={ref} id="hero" aria-labelledby="hero-heading" className="relative px-2 sm:px-3 pt-2 sm:pt-3">
       <div className="hero-sheet relative overflow-hidden rounded-[28px] sm:rounded-[40px] border border-white/70 dark:border-white/5">
-        <motion.div style={{ y: swooshY }} className="absolute -right-[70%] top-[52%] h-[62%] sm:-right-[20%] sm:top-[-12%] sm:h-[110%] lg:-right-[6%] aspect-square pointer-events-none">
+        <motion.div style={{ y: swooshY }} className="absolute -right-[70%] top-[52%] h-[62%] sm:-right-[20%] sm:top-[-12%] sm:h-[110%] lg:-right-[6%] aspect-square pointer-events-none [mask-image:linear-gradient(to_bottom,transparent,#000_30%)] sm:[mask-image:none]">
           <BrandSwoosh className="w-full h-full opacity-80 dark:opacity-70" />
         </motion.div>
         <div aria-hidden="true" className="absolute inset-0 grid-bg-light opacity-50 [mask-image:radial-gradient(60%_60%_at_30%_45%,#000,transparent)]" />
@@ -98,21 +108,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenEnquiry }) => {
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-28 sm:pt-36 pb-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-6 items-center">
           {/* Copy */}
           <motion.div style={{ y: textY, opacity: textOpacity }} className="lg:col-span-7">
-            <motion.span
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: EASE }}
-              className="section-tag"
-            >
-              Android · iOS · AI · Custom Software
-            </motion.span>
-
             <SplitHeadline
               as="h1"
               id="hero-heading"
               animateOnMount
               delay={0.15}
-              className="mt-6 font-heading font-bold text-[#101827] dark:text-white tracking-tight leading-[1.02] text-[40px] sm:text-6xl xl:text-[78px]"
+              className="font-heading font-bold text-[#101827] dark:text-white tracking-tight leading-[1.02] text-[40px] sm:text-6xl xl:text-[78px]"
               segments={[
                 'Custom Mobile App &',
                 { text: 'Software Development', className: 'text-[#E11D48]' },
@@ -184,7 +185,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenEnquiry }) => {
             transition={{ duration: 1.3, ease: EASE, delay: 0.3 }}
             className="lg:col-span-5 px-6 sm:px-0"
           >
-            <Orbit />
+            <Showcase />
           </motion.div>
         </div>
 

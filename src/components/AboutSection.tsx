@@ -34,7 +34,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenEnquiry }) => 
                   Working with founders &amp; teams across India
                 </span>
                 <p className="mt-4 text-2xl sm:text-[34px] font-bold tracking-tight leading-tight">
-                  Based in <span className="text-[#E11D48]">Chandpur, Uttar Pradesh</span>
+                  Based in Chandpur, Uttar Pradesh
                 </p>
                 <button
                   type="button"
