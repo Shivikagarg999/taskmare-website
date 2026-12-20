@@ -16,6 +16,7 @@ import { MobileBottomBar } from './components/MobileBottomBar';
 import { ThankYouPage } from './components/ThankYouPage';
 import { ToastNotification, ToastNotificationData } from './components/ToastNotification';
 import { KineticBand } from './components/KineticBand';
+import { GlobalSection } from './components/GlobalSection';
 import { MotionConfig } from 'motion/react';
 import { PlatformChoice, InquiryResponse } from './types';
 import { SEOModal } from './components/seo/SEOModal';
@@ -200,6 +201,9 @@ export default function App() {
 
               {/* About bento */}
               <AboutSection onOpenEnquiry={() => scrollToEnquiry()} />
+
+              {/* Global clients: India, UAE, US, UK */}
+              <GlobalSection onOpenEnquiry={() => scrollToEnquiry()} />
 
               {/* Kinetic service band */}
               <KineticBand />

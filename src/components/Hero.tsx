@@ -13,6 +13,7 @@ import {
   MessageSquare,
   GitBranch,
   ShieldCheck,
+  Globe,
 } from 'lucide-react';
 import { TECH_STACK } from '../data/siteContent';
 import { EASE, Magnetic, Marquee } from './ui/Motion';
@@ -27,6 +28,7 @@ const PROOF = [
   { icon: MessageSquare, label: 'Senior developers on WhatsApp' },
   { icon: GitBranch, label: 'Staging builds every two weeks' },
   { icon: ShieldCheck, label: '100% source code ownership' },
+  { icon: Globe, label: 'Clients in India, UAE, US & UK' },
 ];
 
 /* Inline dark pill with a tilted white icon tile (decorative). */

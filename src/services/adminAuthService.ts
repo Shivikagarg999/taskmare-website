@@ -6,8 +6,6 @@
 const SESSION_KEY = 'taskmare_admin_session_token';
 const PASSKEY_KEY = 'taskmare_admin_custom_passkey';
 const ATTEMPTS_KEY = 'taskmare_admin_auth_attempts';
-
-// Default initial passkey for the studio owner
 const DEFAULT_PASSKEY = 'taskmare@admin2026';
 
 interface AuthAttempts {
