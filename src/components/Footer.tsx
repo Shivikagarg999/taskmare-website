@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { BRAND, BRAND_ASSETS } from '../data/siteContent';
 import { Mail, Phone, MapPin, ArrowUp, ArrowUpRight, Lock } from 'lucide-react';
-import { FloatingWhatsApp } from './FloatingWhatsApp';
 import { BrandSwoosh } from './ui/Studio';
+import { FadeUp, Magnetic, SplitHeadline } from './ui/Motion';
 
 interface FooterProps {
   onOpenPrivacy: () => void;
@@ -33,27 +34,39 @@ const NAV_LINKS = [
 const linkClass = 'text-sm text-neutral-600 dark:text-neutral-400 hover:text-[#E11D48] dark:hover:text-white transition-colors';
 
 export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy, onOpenTerms, onOpenEnquiry, isAdmin, onOpenAdminAuth }) => {
+  const markRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: markRef, offset: ['start end', 'end end'] });
+  const markX = useTransform(scrollYProgress, [0, 1], ['18%', '0%']);
+  const markOpacity = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
+
   return (
     <footer className="px-2 sm:px-3 pb-2 sm:pb-3 pt-8">
       {/* Closing CTA */}
       <div className="hero-sheet relative overflow-hidden rounded-[28px] sm:rounded-[40px] border border-white/70 dark:border-white/5">
-        <BrandSwoosh className="absolute -right-[40%] sm:-right-[12%] -top-[30%] h-[170%] w-auto opacity-90" />
+        <div className="absolute -right-[40%] sm:-right-[12%] -top-[30%] h-[170%] aspect-square"><BrandSwoosh className="w-full h-full opacity-90" /></div>
         <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 py-16 sm:py-24">
-          <span className="section-tag">Ready to Launch Your Next App?</span>
-          <h2 className="mt-6 font-heading font-bold tracking-tight text-[#101827] dark:text-white text-4xl sm:text-6xl lg:text-[72px] leading-[1.02] max-w-3xl">
-            Let&apos;s build your idea <span className="text-fade">with precision and craft.</span>
-          </h2>
-          <div className="mt-9 flex flex-col sm:flex-row gap-3">
-            <button type="button" onClick={onOpenEnquiry} className="btn-pill btn-pill-ink text-sm sm:text-[15px] pl-6 pr-2 py-2 self-start">
-              Start Your Project Inquiry
-              <span className="w-9 h-9 rounded-full bg-[#E11D48] text-white inline-flex items-center justify-center">
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </span>
-            </button>
-            <a href={BRAND.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-pill btn-pill-light text-sm sm:text-[15px] px-6 py-3.5 self-start">
-              Chat on WhatsApp
-            </a>
-          </div>
+          <FadeUp>
+            <span className="section-tag">Ready to Launch Your Next App?</span>
+          </FadeUp>
+          <SplitHeadline
+            className="mt-6 font-heading font-bold tracking-tight text-[#101827] dark:text-white text-4xl sm:text-6xl lg:text-[80px] leading-[1.0] max-w-4xl"
+            segments={["Let's build your idea", { text: 'with precision and craft.', className: 'text-fade' }]}
+          />
+          <FadeUp delay={0.3} className="mt-9 flex flex-col sm:flex-row gap-3">
+            <Magnetic className="self-start">
+              <button type="button" onClick={onOpenEnquiry} className="group btn-pill btn-pill-ink text-sm sm:text-[15px] pl-6 pr-2 py-2">
+                Start Your Project Inquiry
+                <span className="w-9 h-9 rounded-full bg-[#E11D48] text-white inline-flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </span>
+              </button>
+            </Magnetic>
+            <Magnetic className="self-start">
+              <a href={BRAND.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-pill btn-pill-light text-sm sm:text-[15px] px-6 py-3.5">
+                Chat on WhatsApp
+              </a>
+            </Magnetic>
+          </FadeUp>
         </div>
       </div>
 
@@ -220,12 +233,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy, onOpenTerms, onOp
         </div>
 
         {/* Giant wordmark */}
-        <div aria-hidden="true" className="wordmark text-center text-[22vw] lg:text-[260px] mt-6 -mb-[0.12em] px-4">
-          Taskmare
+        <div ref={markRef} aria-hidden="true" className="overflow-hidden mt-6 -mb-[0.12em] px-4">
+          <motion.div style={{ x: markX, opacity: markOpacity }} className="wordmark text-center text-[22vw] lg:text-[260px] will-change-transform">
+            Taskmare
+          </motion.div>
         </div>
       </div>
 
-      <FloatingWhatsApp />
     </footer>
   );
 };

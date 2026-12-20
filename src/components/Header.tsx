@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTheme } from '../context/ThemeContext';
+import { motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { BRAND, BRAND_ASSETS } from '../data/siteContent';
 import { Menu, X, Sun, Moon, Phone, MessageSquare, ArrowRight, ArrowUpRight } from 'lucide-react';
 
@@ -21,14 +22,21 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onNavigateHome })
   const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState('#hero');
+  const { scrollY } = useScroll();
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
 
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 24);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  // Hide the bar while scrolling down, bring it back on any upward scroll.
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    const scrolled = y > 24;
+    if (scrolled !== isScrolled) setIsScrolled(scrolled);
+    const shouldHide = y > 320 && y > prev + 4;
+    const shouldShow = y < prev - 4 || y < 320;
+    if (shouldHide && !hidden) setHidden(true);
+    else if (shouldShow && hidden) setHidden(false);
+  });
 
   // Highlight the nav link of the section currently in view
   useEffect(() => {
@@ -45,7 +53,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onNavigateHome })
     );
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
-  });
+  }, [pathname]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -90,12 +98,17 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onNavigateHome })
         Skip to main content
       </a>
 
-      <header className="fixed top-0 inset-x-0 z-40 px-3 sm:px-5 pt-3 sm:pt-5 pointer-events-none">
+      <motion.header
+        initial={{ y: -100, opacity: 0 }}
+        animate={{ y: hidden && !mobileMenuOpen ? -110 : 0, opacity: 1 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed top-0 inset-x-0 z-40 px-3 sm:px-5 pt-3 sm:pt-5 pointer-events-none"
+      >
         <div
           className={`pointer-events-auto mx-auto max-w-5xl flex items-center justify-between gap-3 rounded-full pl-2.5 pr-2 py-2 transition-all duration-300 border ${
             isScrolled
-              ? 'bg-white/85 dark:bg-[#10141C]/85 backdrop-blur-xl border-black/5 dark:border-white/10 shadow-[0_12px_32px_-16px_rgba(16,24,39,0.35)]'
-              : 'bg-white/70 dark:bg-white/[0.04] backdrop-blur-md border-white/80 dark:border-white/10 shadow-[0_8px_24px_-18px_rgba(16,24,39,0.4)]'
+              ? 'bg-white/90 dark:bg-[#10141C]/90 backdrop-blur-md border-black/5 dark:border-white/10 shadow-[0_12px_32px_-16px_rgba(16,24,39,0.35)]'
+              : 'bg-white/75 dark:bg-white/[0.04] backdrop-blur-sm border-white/80 dark:border-white/10 shadow-[0_8px_24px_-18px_rgba(16,24,39,0.4)]'
           }`}
         >
           {/* Brand */}
@@ -175,7 +188,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onNavigateHome })
             </button>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       {/* Mobile drawer */}
       {mobileMenuOpen && (

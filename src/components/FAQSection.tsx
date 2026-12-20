@@ -11,7 +11,9 @@ import {
   CheckCircle2,
   X
 } from 'lucide-react';
-import { Reveal, SectionTag } from './ui/Studio';
+import { SectionTag } from './ui/Studio';
+import { AnimatePresence, motion } from 'motion/react';
+import { EASE, FadeUp, Magnetic, SplitHeadline } from './ui/Motion';
 
 interface FAQSectionProps {
   onOpenEnquiry: () => void;
@@ -84,21 +86,24 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenEnquiry }) => {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal className="text-center max-w-3xl mx-auto">
-          <SectionTag>Frequently Asked Questions</SectionTag>
-          <h2
+        <div className="text-center max-w-3xl mx-auto">
+          <FadeUp>
+            <SectionTag>Frequently Asked Questions</SectionTag>
+          </FadeUp>
+          <SplitHeadline
             id="faq-heading"
             className="mt-5 font-heading font-bold tracking-tight text-[#101827] dark:text-white text-3xl sm:text-5xl leading-[1.06]"
-          >
-            Clear answers about mobile app <span className="text-fade">&amp; custom software development</span>
-          </h2>
+            segments={['Clear answers about mobile app', { text: '& custom software development', className: 'text-fade' }]}
+          />
+          <FadeUp delay={0.15}>
           <p className="mt-5 text-[15px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
             Whether you are evaluating native Android, Flutter app development, or custom business software, here are clear answers about our pricing in INR (₹), timelines, Google Play approvals, and 100% source code ownership.
           </p>
-        </Reveal>
+          </FadeUp>
+        </div>
 
         {/* Search + categories */}
-        <Reveal className="mt-10 space-y-4">
+        <FadeUp className="mt-10 space-y-4">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <div className="relative flex-1">
               <Search className="w-4 h-4 absolute left-5 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" aria-hidden="true" />
@@ -149,7 +154,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenEnquiry }) => {
               );
             })}
           </div>
-        </Reveal>
+        </FadeUp>
 
         {/* Accordion */}
         <div className="mt-6 space-y-3" role="list">
@@ -160,7 +165,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenEnquiry }) => {
                 <div
                   key={faq.id}
                   role="listitem"
-                  className={`surface overflow-hidden transition-all duration-300 rounded-[28px] ${isOpen ? '' : 'sm:rounded-[999px]'}`}
+                  className={`surface overflow-hidden transition-[border-radius,transform] duration-500 hover:-translate-y-0.5 ${isOpen ? 'rounded-[28px]' : 'rounded-[28px] sm:rounded-[40px]'}`}
                 >
                   <button
                     type="button"
@@ -181,7 +186,16 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenEnquiry }) => {
                     </span>
                   </button>
 
+                  <AnimatePresence initial={false}>
                   {isOpen && (
+                    <motion.div
+                      key="answer"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.45, ease: EASE }}
+                      className="overflow-hidden"
+                    >
                     <div id={`faq-answer-${faq.id}`} role="region" aria-labelledby={`faq-question-${faq.id}`} className="px-6 sm:px-8 pb-7 -mt-1">
                       <p className="text-sm sm:text-[15px] text-neutral-600 dark:text-neutral-400 leading-relaxed">{faq.answer}</p>
                       <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
@@ -194,7 +208,9 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenEnquiry }) => {
                         )}
                       </div>
                     </div>
+                    </motion.div>
                   )}
+                  </AnimatePresence>
                 </div>
               );
             })
@@ -220,7 +236,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenEnquiry }) => {
         </div>
 
         {/* Direct support */}
-        <Reveal className="mt-10">
+        <FadeUp className="mt-10">
           <div className="surface-ink relative overflow-hidden rounded-[32px] p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-xl">
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FB7185]">
@@ -233,17 +249,19 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenEnquiry }) => {
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
-              <button type="button" onClick={onOpenEnquiry} className="btn-pill btn-pill-brand text-sm px-6 py-3.5">
-                Submit Project Scope
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              <Magnetic>
+                <button type="button" onClick={onOpenEnquiry} className="btn-pill btn-pill-brand text-sm px-6 py-3.5">
+                  Submit Project Scope
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </Magnetic>
               <a href={BRAND.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-pill text-sm px-6 py-3.5 bg-white/10 hover:bg-white/15 border border-white/15 text-white">
                 <MessageSquare className="w-4 h-4" aria-hidden="true" />
                 WhatsApp
               </a>
             </div>
           </div>
-        </Reveal>
+        </FadeUp>
       </div>
     </section>
   );

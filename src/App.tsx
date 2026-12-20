@@ -15,7 +15,8 @@ import { TermsAndConditionsPage } from './components/TermsAndConditionsPage';
 import { MobileBottomBar } from './components/MobileBottomBar';
 import { ThankYouPage } from './components/ThankYouPage';
 import { ToastNotification, ToastNotificationData } from './components/ToastNotification';
-import { AmbientPageEffects } from './components/AmbientPageEffects';
+import { KineticBand } from './components/KineticBand';
+import { MotionConfig } from 'motion/react';
 import { PlatformChoice, InquiryResponse } from './types';
 import { SEOModal } from './components/seo/SEOModal';
 import { AdminAuthModal } from './components/admin/AdminAuthModal';
@@ -149,10 +150,8 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-canvas text-[#101827] dark:text-neutral-100 flex flex-col font-sans transition-colors duration-200 selection:bg-[#E11D48] selection:text-white relative">
-        {/* Modern Ambient Page Effects */}
-        <AmbientPageEffects />
-
+      <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-canvas text-[#101827] dark:text-neutral-100 flex flex-col font-sans selection:bg-[#E11D48] selection:text-white relative">
         {/* Main Sticky Header */}
         <Header 
           onOpenEnquiry={scrollToEnquiry} 
@@ -201,6 +200,9 @@ export default function App() {
 
               {/* About bento */}
               <AboutSection onOpenEnquiry={() => scrollToEnquiry()} />
+
+              {/* Kinetic service band */}
+              <KineticBand />
 
               {/* Core Services Section with Direct Inquire Triggers */}
               <ServicesSection onSelectService={scrollToEnquiry} />
@@ -264,6 +266,7 @@ export default function App() {
         {/* High Conversion Sticky Mobile Bar */}
         <MobileBottomBar onOpenEnquiry={scrollToEnquiry} />
       </div>
+      </MotionConfig>
     </ThemeProvider>
   );
 }

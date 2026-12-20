@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { BRAND_ASSETS } from '../data/siteContent';
-import { Reveal, SectionTag } from './ui/Studio';
+import { SectionTag } from './ui/Studio';
+import { AnimatePresence, motion } from 'motion/react';
+import { EASE, FadeUp, SplitHeadline, Stagger, StaggerItem } from './ui/Motion';
 import { 
   ArrowRight, 
   Maximize2, 
@@ -232,11 +234,16 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenEnquiry }) => {
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
-          <Reveal className="text-center max-w-3xl mx-auto">
-            <SectionTag>Why Choose Our Software Development Company</SectionTag>
-            <h2 id="why-us-heading" className="mt-5 font-heading font-bold tracking-tight text-4xl sm:text-5xl lg:text-[60px] leading-[1.04]">
-              Why founders choose our <span className="text-white/35">software development company.</span>
-            </h2>
+          <div className="text-center max-w-3xl mx-auto">
+            <FadeUp>
+              <SectionTag>Why Choose Our Software Development Company</SectionTag>
+            </FadeUp>
+            <SplitHeadline
+              id="why-us-heading"
+              className="mt-5 font-heading font-bold tracking-tight text-4xl sm:text-5xl lg:text-[60px] leading-[1.04]"
+              segments={['Why founders choose our', { text: 'software development company.', className: 'text-white/35' }]}
+            />
+            <FadeUp delay={0.15}>
             <p className="mt-5 text-[15px] sm:text-base text-white/60 leading-relaxed">
               We combine senior engineering speed with predictable, milestone-based delivery in INR (₹). You get direct access to developers, bi-weekly testable builds, 100% source code ownership, and zero agency bureaucracy.
             </p>
@@ -252,30 +259,44 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenEnquiry }) => {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`btn-pill text-xs sm:text-[13px] px-4 sm:px-5 py-2.5 ${
-                      isActive ? 'bg-white text-[#0B0F17] shadow-lg' : 'text-white/60 hover:text-white'
+                    className={`relative btn-pill text-xs sm:text-[13px] px-4 sm:px-5 py-2.5 ${
+                      isActive ? 'text-[#0B0F17]' : 'text-white/60 hover:text-white'
                     }`}
                   >
-                    <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#E11D48]' : ''}`} aria-hidden="true" />
-                    {tab.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="why-tab-pill"
+                        className="absolute inset-0 rounded-full bg-white shadow-lg"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                    <Icon className={`relative w-3.5 h-3.5 ${isActive ? 'text-[#E11D48]' : ''}`} aria-hidden="true" />
+                    <span className="relative">{tab.label}</span>
                   </button>
                 );
               })}
             </div>
-          </Reveal>
+            </FadeUp>
+          </div>
 
-          <div className="mt-12 sm:mt-14">
+          <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.45, ease: EASE }}
+            className="mt-12 sm:mt-14"
+          >
             {/* TAB 1: Guarantees */}
             {activeTab === 'guarantees' && (
               <div className="space-y-5 animate-in fade-in duration-300">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <Stagger className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5" gap={0.1}>
                   {STUDIO_GUARANTEES.map((item, i) => {
                     const Icon = item.icon;
                     return (
-                      <div
-                        key={item.id}
-                        className="group relative overflow-hidden rounded-[28px] p-7 sm:p-8 bg-white/[0.035] border border-white/[0.08] hover:border-[#E11D48]/40 transition-colors flex flex-col"
-                      >
+                      <StaggerItem key={item.id} className="h-full">
+                      <div className="group relative h-full overflow-hidden rounded-[28px] p-7 sm:p-8 bg-white/[0.035] border border-white/[0.08] hover:border-[#E11D48]/40 hover:-translate-y-1 transition-all duration-500 flex flex-col">
                         <span aria-hidden="true" className="absolute -right-3 -bottom-10 text-[120px] font-black leading-none tracking-[-0.06em] text-white/[0.03] select-none">
                           0{i + 1}
                         </span>
@@ -299,9 +320,10 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenEnquiry }) => {
                           Proof: <span className="text-white/80">{item.deliverableProof}</span>
                         </p>
                       </div>
+                      </StaggerItem>
                     );
                   })}
-                </div>
+                </Stagger>
 
                 <div className="rounded-[28px] sm:rounded-full p-6 sm:pl-6 sm:pr-2.5 sm:py-2.5 bg-white/[0.05] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-3.5">
@@ -384,7 +406,13 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenEnquiry }) => {
               <div className="animate-in fade-in duration-300">
                 {/* Step rail */}
                 <div className="relative grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
-                  <div aria-hidden="true" className="hidden sm:block absolute left-[8%] right-[8%] top-[22px] h-px bg-gradient-to-r from-[#E11D48]/0 via-white/15 to-[#E11D48]/0" />
+                  <div aria-hidden="true" className="hidden sm:block absolute left-[8.33%] right-[8.33%] top-[22px] h-px bg-white/10">
+                    <motion.div
+                      className="h-full origin-left bg-gradient-to-r from-[#FB7185] to-[#E11D48]"
+                      animate={{ scaleX: activeStep / (LIFECYCLE_STEPS.length - 1) }}
+                      transition={{ duration: 0.6, ease: EASE }}
+                    />
+                  </div>
                   {LIFECYCLE_STEPS.map((step, idx) => {
                     const isActive = activeStep === idx;
                     const Icon = step.icon;
@@ -414,7 +442,13 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenEnquiry }) => {
 
                 <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
                   {/* Active step */}
-                  <div className="lg:col-span-7 rounded-[28px] p-7 sm:p-9 bg-white/[0.035] border border-white/[0.08] flex flex-col">
+                  <motion.div
+                    key={activeStep}
+                    initial={{ opacity: 0, x: 24 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.45, ease: EASE }}
+                    className="lg:col-span-7 rounded-[28px] p-7 sm:p-9 bg-white/[0.035] border border-white/[0.08] flex flex-col"
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <span className="inline-flex items-center gap-2.5">
                         <span className="w-10 h-10 rounded-2xl bg-[#E11D48]/15 inline-flex items-center justify-center">
@@ -445,7 +479,7 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenEnquiry }) => {
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </button>
                     </div>
-                  </div>
+                  </motion.div>
 
                   {/* Infographic */}
                   <div className="lg:col-span-5 rounded-[28px] p-5 bg-white/[0.035] border border-white/[0.08] flex flex-col">
@@ -474,7 +508,8 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenEnquiry }) => {
                 </div>
               </div>
             )}
-          </div>
+          </motion.div>
+          </AnimatePresence>
 
           {/* Trust anchors */}
           <div className="mt-14 pt-8 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-white/50">
